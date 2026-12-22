@@ -174,6 +174,8 @@ export function cena(stage, o = {}) {
     if (drag.on) { ptr.x = x; ptr.y = y; if (calm) { drag.dx = x - drag.ox; drag.dy = y - drag.oy; still(); } }
     else if (e.pointerType === 'mouse') stage.classList.toggle('can-drag', hit(x, y) >= 0);
   });
+  // no toque, pegar uma gota solta segura a página; fora dela, a rolagem segue normal
+  if (o.gravity) on(stage, 'touchstart', e => { if (hit(...local(e.touches[0])) >= 0) e.preventDefault(); }, { passive: false });
   const up = () => { if (!drag.on) return; drag.on = false; stage.classList.remove('is-dragging'); if (calm) { drag.dx = drag.dy = 0; still(); } };
   on(window, 'pointerup', up); on(window, 'pointercancel', up);
   if (o.handle) on(o.handle, 'keydown', e => {

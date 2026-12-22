@@ -4,7 +4,8 @@ export function compare(el) {
   const input = el.querySelector('input'), set = v => el.style.setProperty('--p', `${v}%`);
   const onInput = () => { cancelAnimationFrame(raf); set(input.value); };
   // no computador cada lado ocupa metade; no celular os dois se sobrepõem, então o divisor corre do antes para o depois
-  const narrow = el.clientWidth < 700; if (narrow) input.value = prefersReducedMotion() ? 7.5 : 90;
+  const mq = matchMedia('(max-width: 760px)'); let narrow = mq.matches; if (narrow) input.value = prefersReducedMotion() ? 7.5 : 90;
+  const onSize = () => { narrow = mq.matches; cancelAnimationFrame(raf); input.value = narrow ? 7.5 : 50; set(input.value); }; mq.addEventListener('change', onSize);
   let raf = 0; set(input.value); input.addEventListener('input', onInput);
   // ao entrar na tela, o divisor balança uma vez para mostrar que se mexe
   const io = new IntersectionObserver(([e]) => {
@@ -13,5 +14,5 @@ export function compare(el) {
     raf = requestAnimationFrame(step);
   }, { threshold: .5 });
   io.observe(el);
-  return { destroy() { io.disconnect(); cancelAnimationFrame(raf); input.removeEventListener('input', onInput); } };
+  return { destroy() { mq.removeEventListener('change', onSize); io.disconnect(); cancelAnimationFrame(raf); input.removeEventListener('input', onInput); } };
 }

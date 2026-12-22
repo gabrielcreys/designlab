@@ -52,7 +52,7 @@ function hideNote() {
 if (systemPrefersReduced() && !root.dataset.motion) {
   note = document.createElement('div');
   note.className = 'motion-note'; note.setAttribute('role', 'status');
-  note.innerHTML = `<p><b>Seu computador pede menos animação.</b> Aqui o assunto é movimento. Quer ver como foi pensado?</p>
+  note.innerHTML = `<p><b>Seu aparelho pede menos animação.</b> Aqui o assunto é movimento. Quer ver como foi pensado?</p>
     <div><button class="btn btn-accent small" data-full>Ver animações</button><button class="btn btn-quiet small" data-keep>Deixar calmo</button></div>`;
   note.addEventListener('click', e => {
     if (e.target.closest('[data-full]')) setMotion('full');
