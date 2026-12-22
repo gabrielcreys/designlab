@@ -4,6 +4,7 @@
    Sem WebGL2 ou no modo calmo, os mesmos atos viram uma página comum, na ordem, com tudo legível. */
 import { inkMask, MAX_BALLS } from '../lib/gota.js';
 import { gotaCanvas, governor } from '../cena.js';
+import { burst } from '../coracao.js';
 import { prefersReducedMotion } from '../lib/motion.js';
 
 const root = document.documentElement;
@@ -264,6 +265,8 @@ export function mount() {
   const redo = () => { clearTimeout(rt); rt = setTimeout(() => { if (!alive) return; measure(); topAct = barAct = -1; if (!live) portrait(); }, 120); };
   ro = new ResizeObserver(redo); ro.observe(stage);
   document.fonts?.ready.then(() => alive && redo());
+  on(canvas, 'gota:voltou', redo);
+  on($('#dedica'), 'click', e => burst(e.currentTarget.querySelector('.heart'), 12));
   on(root, 'themechange', () => { colors(); barAct = -1; if (!live) portrait(); });
 
   if (live) {
@@ -271,7 +274,7 @@ export function mount() {
     const over = (x, y) => Math.hypot(x - P[0], y - P[1]) < ref * 1.12;
     const control = e => e.target.closest?.('a, button, input, .topbar');
     on(window, 'pointermove', e => {
-      if (e.pointerType === 'touch') return;
+      if (e.pointerType === 'touch' && !drag.on) return;
       [pointer.x, pointer.y] = local(e);
       stage.style.cursor = drag.on ? 'grabbing' : !landed && over(pointer.x, pointer.y) && !control(e) ? 'grab' : '';
     }, { passive: true });
@@ -280,12 +283,13 @@ export function mount() {
       const [x, y] = local(e);
       if (!over(x, y)) return;
       tap[0] = x; tap[1] = y; tap[2] = 0; tap[3] = 1;
-      if (e.pointerType === 'touch' || e.button !== 0) return;
-      e.preventDefault(); pointer.x = x; pointer.y = y; drag.on = true; drag.x = x - drag.dx; drag.y = y - drag.dy;
+      if (e.button !== 0) return;
+      if (e.pointerType !== 'touch') e.preventDefault();      // no toque: para os lados puxa a gota, para cima e para baixo rola
+      pointer.x = x; pointer.y = y; drag.on = true; drag.x = x - drag.dx; drag.y = y - drag.dy;
       stage.style.cursor = 'grabbing';
     });
     on(stage, 'mousedown', e => { if (drag.on) e.preventDefault(); });   // arrastar a gota não seleciona texto
-    const up = () => { if (drag.on) { drag.on = false; stage.style.cursor = ''; } };
+    const up = () => { if (drag.on) { drag.on = false; stage.style.cursor = ''; if (matchMedia('(pointer: coarse)').matches) pointer.x = pointer.y = -1e4; } };
     on(window, 'pointerup', up); on(window, 'pointercancel', up); on(window, 'blur', up);
     on(root, 'pointerleave', () => { pointer.x = pointer.y = -1e4; });
     // teclado: focar um link leva a rolagem até o ato dele

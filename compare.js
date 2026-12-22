@@ -2,6 +2,12 @@
 import { prefersReducedMotion } from './lib/motion.js';
 export function compare(el) {
   const input = el.querySelector('input'), set = v => el.style.setProperty('--p', `${v}%`);
+  // o dedo arrasta em qualquer ponto; no iPhone o range nativo só responde se acertar a bolinha
+  const ac = new AbortController(), at = e => { const r = el.getBoundingClientRect(); cancelAnimationFrame(raf); input.value = (e.clientX - r.left) / r.width * 100; set(input.value); };
+  let held = false;
+  el.addEventListener('pointerdown', e => { if (e.button) return; held = true; try { el.setPointerCapture(e.pointerId); } catch {} at(e); }, { signal: ac.signal });
+  el.addEventListener('pointermove', e => held && at(e), { signal: ac.signal });
+  for (const n of ['pointerup', 'pointercancel']) el.addEventListener(n, () => { held = false; }, { signal: ac.signal });
   const onInput = () => { cancelAnimationFrame(raf); set(input.value); };
   // no computador cada lado ocupa metade; no celular os dois se sobrepõem, então o divisor corre do antes para o depois
   const mq = matchMedia('(max-width: 760px)'); let narrow = mq.matches; if (narrow) input.value = prefersReducedMotion() ? 7.5 : 90;
@@ -14,5 +20,5 @@ export function compare(el) {
     raf = requestAnimationFrame(step);
   }, { threshold: .5 });
   io.observe(el);
-  return { destroy() { mq.removeEventListener('change', onSize); io.disconnect(); cancelAnimationFrame(raf); input.removeEventListener('input', onInput); } };
+  return { destroy() { ac.abort(); mq.removeEventListener('change', onSize); io.disconnect(); cancelAnimationFrame(raf); input.removeEventListener('input', onInput); } };
 }

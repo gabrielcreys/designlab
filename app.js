@@ -10,6 +10,7 @@ import * as movimento from './pages/movimento.js';
 import * as paleta from './pages/paleta.js';
 import * as estudos from './pages/estudos.js';
 import * as pratica from './pages/pratica.js';
+import * as workspace from './pages/workspace.js';
 
 initTheme();
 initMotionPreference();
@@ -18,7 +19,7 @@ installSpringTokens();
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const root = document.documentElement;
-const PAGES = { inicio, vidro, transicoes, movimento, paleta, estudos, pratica };
+const PAGES = { inicio, vidro, transicoes, movimento, paleta, estudos, pratica, workspace };
 const ORDER = Object.keys(PAGES);
 
 /* ---------------- tema ---------------- */

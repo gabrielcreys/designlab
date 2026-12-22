@@ -3,12 +3,13 @@ import { transition, animate } from '../lib/motion.js';
 import { cena, MAT } from '../cena.js';
 import { toggleTheme, currentTheme } from '../lib/theme.js';
 import { wave } from '../lib/wave.js';
+import { heart, burst } from '../coracao.js';
 import { pixelReveal, paintScene } from '../lib/pixel.js';
 
 const hora = () => new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
 const payView = (sent, at) => `
-  <div class="pay-avatar ${sent ? 'ok' : ''}" ${sent ? 'data-wave-pop' : ''}>${sent ? '<svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9"/></svg>' : 'MC'}</div>
-  <p class="pay-to">${sent ? 'Enviado para' : 'Enviando para'} <b>Marina Costa</b></p>
+  <div class="pay-avatar ${sent ? 'ok' : ''}" ${sent ? 'data-wave-pop' : ''}>${sent ? heart() : 'LC'}</div>
+  <p class="pay-to">${sent ? 'Enviado para' : 'Enviando para'} <b>Letícia Cavalcanti</b></p>
   <p class="pay-amount" ${sent ? 'data-wave-pop' : ''}>R$ 1.250,00</p>
   <div class="pay-rows">
     <div><span>De</span>Conta corrente ·· 4821</div>
@@ -18,9 +19,9 @@ const payView = (sent, at) => `
   <button class="btn" data-act="${sent ? 'reset' : 'send'}">${sent ? 'Concluir' : 'Confirmar'}</button>`;
 
 const ALBUMS = [
-  { t: 'Maré baixa', d: 'Fotos de 14 de janeiro · 32 itens', art: 'linear-gradient(160deg, oklch(80% 0.09 220), oklch(55% 0.12 240))' },
-  { t: 'Cerrado', d: 'Viagem a Goiás · 58 itens', art: 'linear-gradient(160deg, oklch(86% 0.11 85), oklch(62% 0.14 45))' },
-  { t: 'Noite', d: 'Cidade, 2h da manhã · 21 itens', art: 'linear-gradient(160deg, oklch(45% 0.1 290), oklch(22% 0.05 270))' },
+  { t: 'Maré baixa', d: 'Letícia na praia · 32 itens', art: 'linear-gradient(160deg, oklch(80% 0.09 220), oklch(55% 0.12 240))' },
+  { t: 'Cerrado', d: 'Viagem com a Letícia · 58 itens', art: 'linear-gradient(160deg, oklch(86% 0.11 85), oklch(62% 0.14 45))' },
+  { t: 'Noite', d: 'Letícia escolhendo o filme até dormir · 21 itens', art: 'linear-gradient(160deg, oklch(45% 0.1 290), oklch(22% 0.05 270))' },
 ];
 
 export function mount() {
@@ -38,14 +39,14 @@ export function mount() {
   const RES = {
     a: `<button class="btn btn-accent rv" data-to="b">Reservar mesa</button>`,
     b: `<div class="rv rv-card"><b>Mesa para quantos?</b><div class="rv-row"><button data-to="c">2</button><button data-to="c">4</button><button data-to="c">6</button></div><button class="rv-x" data-to="a">Agora não</button></div>`,
-    c: `<div class="rv rv-done"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4 8-9"/></svg><b>Mesa para <i></i>, às 20h</b><button class="rv-x" data-to="a">Desfazer</button></div>`,
+    c: `<div class="rv rv-done"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4 8-9"/></svg><b>Mesa para <i></i>, às 20h</b><button class="rv-x" style="order:9" data-to="a">Desfazer</button></div>`,
   };
   rb.innerHTML = RES.a;
   const onRes = e => {
     const b = e.target.closest('[data-to]'); if (!b) return;
     const many = b.textContent, box = rb.querySelector('.rv'); box.style.viewTransitionName = 'reserva';
-    transition(() => { rb.innerHTML = RES[b.dataset.to]; const n = rb.querySelector('i'); if (n) n.textContent = many; rb.querySelector('.rv').style.viewTransitionName = 'reserva'; }, { type: 'morph' })
-      .finished.finally(() => { const n = rb.querySelector('.rv'); if (n) n.style.viewTransitionName = ''; rb.querySelector('button')?.focus({ preventScroll: true }); });
+    transition(() => { rb.innerHTML = RES[b.dataset.to]; const n = rb.querySelector('i'); if (n) { n.textContent = many; if (many === '2') rb.querySelector('.rv').insertAdjacentHTML('beforeend', `<p class="rv-two">Letícia e companhia ${heart()}</p>`); } rb.querySelector('.rv').style.viewTransitionName = 'reserva'; }, { type: 'morph' })
+      .finished.finally(() => { burst(rb.querySelector('.rv-two .heart'), 7); const n = rb.querySelector('.rv'); if (n) n.style.viewTransitionName = ''; rb.querySelector('button')?.focus({ preventScroll: true }); });
   };
   rb.addEventListener('click', onRes);
 
@@ -69,7 +70,7 @@ export function mount() {
     if (!b || busy) return;
     busy = true;
     const send = b.dataset.act === 'send';
-    await wave(pay, { from: b, duration: send ? 1050 : 800, rim: send ? 1200 : 600, update: () => { pay.innerHTML = payView(send, hora()); } });
+    await wave(pay, { from: b, duration: send ? 1050 : 800, rim: send ? 1200 : 600, update: () => { pay.innerHTML = payView(send, hora()); if (send) setTimeout(() => burst(pay.querySelector('.heart')), 420); } });
     busy = false;
   };
   pay.addEventListener('click', onPay);

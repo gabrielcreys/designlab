@@ -7,22 +7,22 @@ import { animate } from '../lib/motion.js';
 
 const RAMOS = [
   { id: 'clinica', nome: 'Clínica', marca: 'Clínica Aurora', bg: '#dfeae4', fg: '#12241d', ac: '#1f6b50', aci: '#ffffff',
-    h: 'Consulta sem fila e sem susto.', q: 'Qual horário fica bom?', op: [['Hoje, 16h', 'Com a Dra. Helena'], ['Amanhã, 9h', 'Com o Dr. Caio'], ['Sábado, 10h', 'Com a Dra. Helena']], cta: 'Marcar consulta', ok: 'Consulta marcada', ok2: 'Chegue 10 min antes',
+    h: 'Consulta sem fila e sem susto.', q: 'Qual horário fica bom?', op: [['Hoje, 16h', 'Com a Dra. Letícia'], ['Amanhã, 9h', 'Com a Dra. Letícia'], ['Sábado, 10h', 'Com a Dra. Letícia']], cta: 'Marcar consulta', ok: 'Consulta marcada', ok2: 'Chegue 10 min antes',
     pq: [['O horário aparece antes do formulário', 'Quem está com dor quer saber quando, não preencher cadastro.', 'transicoes'], ['Fundo calmo, um verde só', 'A cor forte fica no botão de marcar. Nada disputa com ele.', 'paleta'], ['Confirmação que nasce do toque', 'A pessoa vê que deu certo e não liga para conferir.', 'transicoes']] },
   { id: 'restaurante', nome: 'Restaurante', marca: 'Casa Brasa', bg: '#2a1510', fg: '#f7e9d8', ac: '#f0a03c', aci: '#2a1510',
     h: 'Hoje tem costela de doze horas.', q: 'Mesa para quantos?', op: [['2 pessoas', 'Mesa no salão, 20h'], ['4 pessoas', 'Mesa na varanda, 20h30'], ['6 ou mais', 'Mesa comprida, 19h30']], cta: 'Reservar mesa', ok: 'Mesa reservada', ok2: 'Guardamos por 15 min',
     pq: [['O prato do dia é o título', 'Fome decide rápido. O cardápio inteiro vem depois.', 'inicio'], ['Reserva em um toque', 'Três opções prontas no lugar de um calendário.', 'transicoes'], ['Fundo escuro e quente', 'A cor conta o clima do lugar antes da primeira foto.', 'paleta']] },
-  { id: 'loja', nome: 'Loja', marca: 'Fio & Forma', bg: '#efe6f2', fg: '#24142b', ac: '#7a2f8f', aci: '#ffffff',
+  { id: 'loja', nome: 'Loja', marca: 'Ateliê Letícia', bg: '#efe6f2', fg: '#24142b', ac: '#7a2f8f', aci: '#ffffff',
     h: 'A camisa que não amassa na mala.', q: 'Escolha o tamanho', op: [['P', 'Últimas peças'], ['M', 'Sai hoje'], ['G', 'Sai amanhã']], cta: 'Colocar na sacola', ok: 'Está na sacola', ok2: 'Troca grátis por 30 dias',
     pq: [['A promessa é do uso', 'Quem viaja se reconhece na frase. Ficha técnica fica embaixo.', 'estudos'], ['O prazo muda com o tamanho', 'A resposta aparece na hora, sem recarregar.', 'movimento'], ['Peça ampliável', 'O cartão cresce e vira a página do produto.', 'transicoes']] },
   { id: 'imoveis', nome: 'Imóveis', marca: 'Esquina Imóveis', bg: '#dbe6f3', fg: '#0f1c2e', ac: '#1d56b8', aci: '#ffffff',
-    h: 'Dois quartos, sol da manhã.', q: 'Quando quer visitar?', op: [['Quinta, 18h', 'Com a corretora Lívia'], ['Sábado, 9h', 'Com o corretor Davi'], ['Por vídeo', 'Ainda hoje']], cta: 'Agendar visita', ok: 'Visita agendada', ok2: 'Endereço no seu WhatsApp',
+    h: 'Dois quartos, sol da manhã.', q: 'Quando quer visitar?', op: [['Quinta, 18h', 'Com a corretora Letícia'], ['Sábado, 9h', 'Com a corretora Letícia'], ['Por vídeo', 'Ainda hoje']], cta: 'Agendar visita', ok: 'Visita agendada', ok2: 'Endereço no seu WhatsApp',
     pq: [['Fala do sol, não só da metragem', 'É o que a pessoa vai lembrar quando comparar cinco anúncios.', 'estudos'], ['Visita por vídeo na mesma lista', 'Quem mora longe não precisa explicar nada.', 'transicoes'], ['Fotos que chegam em blocos', 'No 4G, a tela nunca fica vazia.', 'transicoes']] },
-  { id: 'juridico', nome: 'Advocacia', marca: 'Prado Advocacia', bg: '#ece7dc', fg: '#1e1b14', ac: '#5b4420', aci: '#ffffff',
-    h: 'Entenda seu caso antes de assinar.', q: 'O assunto é sobre', op: [['Trabalho', 'Resposta da área trabalhista'], ['Família', 'Resposta da área de família'], ['Contrato', 'Resposta da área cível']], cta: 'Contar meu caso', ok: 'Recebemos seu relato', ok2: 'Um advogado vai ler',
+  { id: 'juridico', nome: 'Advocacia', marca: 'Cavalcanti Advocacia', bg: '#ece7dc', fg: '#1e1b14', ac: '#5b4420', aci: '#ffffff',
+    h: 'Entenda seu caso antes de assinar.', q: 'O assunto é sobre', op: [['Trabalho', 'Resposta da área trabalhista'], ['Família', 'Resposta da área de família'], ['Contrato', 'Resposta da área cível']], cta: 'Contar meu caso', ok: 'Recebemos seu relato', ok2: 'A Dra. Letícia vai ler',
     pq: [['Tom sóbrio, pouco movimento', 'Aqui a calma é o argumento. Só a confirmação se mexe.', 'movimento'], ['Triagem em uma pergunta', 'O caso já chega na área certa.', 'transicoes'], ['Sem promessa de resultado', 'A publicidade da advocacia é informativa. O texto respeita isso.', 'estudos']] },
   { id: 'academia', nome: 'Academia', marca: 'Estúdio Pulso', bg: '#f3d24a', fg: '#1d1802', ac: '#1d1802', aci: '#f3d24a',
-    h: 'Quarenta minutos. E pronto.', q: 'Seu melhor horário', op: [['Manhã', 'Turma das 7h'], ['Almoço', 'Turma das 12h15'], ['Noite', 'Turma das 19h']], cta: 'Fazer aula teste', ok: 'Aula reservada', ok2: 'Leve uma garrafa de água',
+    h: 'Quarenta minutos. E pronto.', q: 'Seu melhor horário', op: [['Manhã', 'Com a prof. Letícia, 7h'], ['Almoço', 'Com a prof. Letícia, 12h15'], ['Noite', 'Com a prof. Letícia, 19h']], cta: 'Fazer aula teste', ok: 'Aula reservada', ok2: 'Leve uma garrafa de água',
     pq: [['A frase responde "não tenho tempo"', 'É a desculpa mais comum, então vem primeiro.', 'estudos'], ['Botão que afunda no toque', 'O site tem a energia da aula.', 'movimento'], ['Cor de cartaz', 'Dá para reconhecer do outro lado da rua e no story.', 'paleta']] },
 ];
 const OBJ = {

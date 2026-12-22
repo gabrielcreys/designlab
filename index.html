@@ -41,6 +41,7 @@
     <a href="#paleta" data-tab="paleta"><span>Paleta</span></a>
     <a href="#estudos" data-tab="estudos"><span>Estudos</span></a>
     <a href="#pratica" data-tab="pratica"><span>Na prática</span></a>
+    <a href="#workspace" data-tab="workspace"><span>Workspace</span></a>
     <span class="tab-pill" aria-hidden="true"><i class="tab-progress"></i></span>
   </nav>
   <div class="topbar-actions">
@@ -64,8 +65,9 @@
   <div class="menu-top"><span class="wordmark">design<span aria-hidden="true"></span>lab</span>
     <button class="icon-btn" data-close aria-label="Fechar menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <nav aria-label="Seções">
-    <a href="#inicio">Início</a><a href="#vidro">Vidro</a><a href="#transicoes">Transições</a><a href="#movimento">Movimento</a><a href="#paleta">Paleta</a><a href="#estudos">Estudos</a><a href="#pratica">Na prática</a>
+    <a href="#inicio">Início</a><a href="#vidro">Vidro</a><a href="#transicoes">Transições</a><a href="#movimento">Movimento</a><a href="#paleta">Paleta</a><a href="#estudos">Estudos</a><a href="#pratica">Na prática</a><a href="#workspace">Workspace</a>
   </nav>
+  <p class="menu-foot">Feito com <svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.6s-7.6-4.7-9.4-9.3C1.3 7.9 3.3 4.7 6.6 4.7c2.2 0 3.9 1.2 5.4 3.2 1.5-2 3.2-3.2 5.4-3.2 3.3 0 5.3 3.2 4 6.6-1.8 4.6-9.4 9.3-9.4 9.3z"/></svg> para a Letícia</p>
 </dialog>
 
 <!-- anel do espectro da troca de aba (só existe durante a transição) -->
@@ -127,6 +129,7 @@
     </div>
 
     <a class="next-card" href="#vidro"><small>Próximo</small><b>Escreva seu nome no vidro</b><span aria-hidden="true">→</span></a>
+    <button class="dedica" id="dedica" type="button">Feito com <svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.6s-7.6-4.7-9.4-9.3C1.3 7.9 3.3 4.7 6.6 4.7c2.2 0 3.9 1.2 5.4 3.2 1.5-2 3.2-3.2 5.4-3.2 3.3 0 5.3 3.2 4 6.6-1.8 4.6-9.4 9.3-9.4 9.3z"/></svg> para a Letícia Cavalcanti</button>
   </section>
 
   <!-- ===================== VIDRO ===================== -->
@@ -138,12 +141,12 @@
 
     <form class="lab rise" aria-label="Laboratório da gota">
       <div class="lab-main">
-        <label class="field"><span>Escreva um nome</span><input type="text" name="word" maxlength="18" autocomplete="off" spellcheck="false" placeholder="Seu nome aqui"></label>
+        <label class="field"><span>Escreva um nome</span><input type="text" name="word" maxlength="18" autocomplete="off" spellcheck="false" placeholder="Letícia"></label>
         <fieldset class="seg"><legend>Matéria</legend>
           <label><input type="radio" name="mat" value="vidro" checked><span>Vidro</span></label><label><input type="radio" name="mat" value="mercurio"><span>Mercúrio</span></label><label><input type="radio" name="mat" value="bolha"><span>Bolha</span></label><label><input type="radio" name="mat" value="laca"><span>Laca</span></label>
         </fieldset>
         <fieldset class="seg"><legend>Gotas</legend>
-          <label><input type="radio" name="n" value="1" checked><span>1</span></label><label><input type="radio" name="n" value="2"><span>2</span></label><label><input type="radio" name="n" value="3"><span>3</span></label><label><input type="radio" name="n" value="4"><span>4</span></label><label><input type="radio" name="n" value="5"><span>5</span></label><label><input type="radio" name="n" value="6"><span>6</span></label>
+          <label><input type="radio" name="n" value="1" checked><span>1</span></label><label><input type="radio" name="n" value="2"><span>2</span></label><label><input type="radio" name="n" value="3"><span>3</span></label><label><input type="radio" name="n" value="4"><span>4</span></label><label><input type="radio" name="n" value="5"><span>5</span></label><label><input type="radio" name="n" value="6"><span>6</span></label><label><input type="radio" name="n" value="7"><span aria-label="Coração"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.6s-7.6-4.7-9.4-9.3C1.3 7.9 3.3 4.7 6.6 4.7c2.2 0 3.9 1.2 5.4 3.2 1.5-2 3.2-3.2 5.4-3.2 3.3 0 5.3 3.2 4 6.6-1.8 4.6-9.4 9.3-9.4 9.3z"/></svg></span></label>
         </fieldset>
       </div>
       <div class="lab-side">
@@ -158,8 +161,8 @@
     <section class="block">
       <header class="section-head"><h3>Vidro não é enfeite</h3><p>Arraste o divisor. À esquerda, vidro em tudo: a letra some na foto. À direita, vidro só no que se toca.</p></header>
       <div class="cmp cmp-player">
-        <div class="cmp-b"><div class="player good"><div class="pl-art"></div><div class="pl-info"><b>Maré baixa</b><span>Banda Quintal</span></div><div class="pl-line"><i></i></div><div class="pl-bar"><span></span><span class="big"></span><span></span></div></div></div>
-        <div class="cmp-a"><div class="player bad"><div class="pl-art"></div><div class="pl-info"><b>Maré baixa</b><span>Banda Quintal</span></div><div class="pl-line"><i></i></div><div class="pl-bar"><span></span><span class="big"></span><span></span></div></div></div>
+        <div class="cmp-b"><div class="player good"><div class="pl-art"></div><div class="pl-info"><b>Maré baixa</b><span>Letícia Cavalcanti</span></div><div class="pl-line"><i></i></div><div class="pl-bar"><span></span><span class="big"></span><span></span></div></div></div>
+        <div class="cmp-a"><div class="player bad"><div class="pl-art"></div><div class="pl-info"><b>Maré baixa</b><span>Letícia Cavalcanti</span></div><div class="pl-line"><i></i></div><div class="pl-bar"><span></span><span class="big"></span><span></span></div></div></div>
         <i class="cmp-line" aria-hidden="true"></i>
         <input type="range" min="0" max="100" value="50" aria-label="Comparar vidro em tudo com vidro só nos controles">
       </div>
@@ -236,7 +239,7 @@
           <span class="screen-btn">Pagar R$ 248</span>
         </div>
         <div class="screen s3">
-          <b>Pronto</b><span>Chega amanhã, até 18h</span>
+          <b>Pronto</b><span>Letícia, chega amanhã até 18h</span>
           <i class="ok" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9"/></svg></i>
         </div>
         <p class="connect-caption">Três telas, um gesto.</p>
@@ -283,7 +286,7 @@
         <p class="demo-note">A esfera gira enquanto trabalha e se desfaz quando termina.</p>
         <form class="prompt beam" id="prompt" data-paused>
           <label class="sr" for="prompt-text">Descreva o que gerar</label>
-          <textarea id="prompt-text" rows="2">Um filme de 20 s apresentando o app, cortes secos e trilha leve</textarea>
+          <textarea id="prompt-text" rows="2">Um filme de 20 s com a Letícia de protagonista, cortes secos e trilha leve</textarea>
           <div class="prompt-row">
             <canvas class="orb" id="orb" aria-hidden="true"></canvas>
             <span class="prompt-status" id="prompt-status" aria-live="polite">Pronto para gerar</span>
@@ -320,7 +323,7 @@
 
       <article class="demo demo-wide rise">
         <h3>Metal líquido</h3>
-        <p class="demo-note">Passe o mouse e aperte. O metal cede.</p>
+        <p class="demo-note"><span class="com-mouse">Passe o mouse e aperte.</span><span class="com-dedo">Aperte com o dedo.</span> O metal cede.</p>
         <div class="metal-row">
           <button class="metal-btn" data-tone="chrome" aria-label="Enviar, cromado"><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
           <button class="metal-btn" data-tone="spectral" aria-label="Enviar, espectral"><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
@@ -348,7 +351,7 @@
           <div class="mola-btns"><button class="btn btn-ink" type="button" id="marca-copy">Copiar cor</button><button class="btn btn-line" type="button" id="marca-reset">Voltar ao azul</button></div>
         </form>
         <div class="marca-demo" aria-hidden="true">
-          <small>Exemplo</small><b>Seu pedido saiu para entrega</b><p>Chega hoje, entre 14h e 16h.</p>
+          <small>Exemplo</small><b>Letícia, seu pedido saiu para entrega</b><p>Chega hoje, entre 14h e 16h.</p>
           <div class="md-bar"><i></i></div><div class="md-row"><span class="md-btn">Acompanhar</span><span class="md-link">Falar com a loja</span></div>
         </div>
       </div>
@@ -390,8 +393,8 @@
     <section class="block">
       <header class="section-head"><h3>O mesmo negócio, duas primeiras impressões</h3><p>Arraste. O texto genérico podia ser de qualquer um. O outro só podia ser dela.</p></header>
       <div class="cmp cmp-site">
-        <div class="cmp-b"><div class="ba depois"><span>Oficina do Zeca</span><b>Seu carro pronto até as seis.</b><p>Deixe de manhã. Mandamos foto do problema e o preço antes de mexer.</p><i>Mandar foto do carro</i></div></div>
-        <div class="cmp-a"><div class="ba antes"><span>Oficina do Zeca</span><b>Soluções automotivas inovadoras</b><p>Qualidade, confiança e excelência para levar você ao próximo nível.</p><i>Saiba mais</i></div></div>
+        <div class="cmp-b"><div class="ba depois"><span>Oficina da Letícia</span><b>Seu carro pronto até as seis.</b><p>Deixe de manhã. Mandamos foto do problema e o preço antes de mexer.</p><i>Mandar foto do carro</i></div></div>
+        <div class="cmp-a"><div class="ba antes"><span>Oficina da Letícia</span><b>Soluções automotivas inovadoras</b><p>Qualidade, confiança e excelência para levar você ao próximo nível.</p><i>Saiba mais</i></div></div>
         <i class="cmp-line" aria-hidden="true"></i>
         <input type="range" min="0" max="100" value="50" aria-label="Comparar antes e depois">
       </div>
@@ -409,32 +412,69 @@
       </ul>
     </section>
 
-    <section class="block work">
-      <header class="section-head"><h3>Dentro de uma workspace com IA</h3><p>Uma workspace é a pasta de trabalho que conhece a voz, os clientes e as regras de quem usa. O design-lab entra como o repertório visual dela.</p></header>
-      <ol class="fluxo">
-        <li><b>Pedir</b><span>"Quero uma página para a clínica." Do seu jeito, sem termo técnico.</span></li>
-        <li><b>Perguntar</b><span>O que falta vira pergunta curta. Nada é inventado: número, depoimento ou resultado.</span></li>
-        <li><b>Escolher</b><span>O ramo aponta o estudo certo: tom, cor, espaço e quanto movimento cabe.</span></li>
-        <li><b>Construir</b><span>As peças prontas entram: gota, onda, molas, paleta. A primeira tela sai funcionando.</span></li>
-        <li><b>Conferir</b><span>Um revisor que não viu o pedido olha só o resultado, no celular e no computador.</span></li>
-        <li><b>Aprovar</b><span>Quem decide é uma pessoa. A correção vira regra para o próximo trabalho.</span></li>
-      </ol>
-      <div class="serve"><h4>Não é só para marketing</h4><p>O que muda de um ramo para outro é a voz e o vocabulário. O caminho é o mesmo.</p>
-        <ul><li><b>Clínica</b> orientação ao paciente e agenda</li><li><b>Escritório</b> proposta, relatório e triagem</li><li><b>Restaurante</b> cardápio da semana e reserva</li><li><b>Imobiliária</b> ficha do imóvel e visita</li><li><b>Escola</b> comunicado e matrícula</li><li><b>Oficina</b> orçamento com foto e prazo</li></ul></div>
-    </section>
-
     <section class="block">
       <header class="section-head"><h3>Monte uma proposta agora</h3><p>Preencha e mande. O que você digita fica só no seu aparelho.</p></header>
       <div class="prop">
         <form class="prop-form">
-          <label class="field"><span>Nome do negócio</span><input type="text" name="neg" maxlength="32" autocomplete="off" placeholder="Padaria da Praça"></label>
-          <label class="field"><span>Quem vai receber</span><input type="text" name="quem" maxlength="24" autocomplete="off" placeholder="Rita"></label>
+          <label class="field"><span>Nome do negócio</span><input type="text" name="neg" maxlength="32" autocomplete="off" placeholder="Doceria da Letícia"></label>
+          <label class="field"><span>Quem vai receber</span><input type="text" name="quem" maxlength="24" autocomplete="off" placeholder="Letícia"></label>
           <label class="field"><span>Ramo</span><select name="ramo"></select></label>
           <label class="field"><span>O que essa pessoa quer</span><select name="obj"></select></label>
           <div class="mola-btns"><a class="btn btn-ink" id="prop-wa" target="_blank" rel="noopener">Abrir no WhatsApp</a><button class="btn btn-line" type="button" id="prop-copy">Copiar mensagem</button></div>
         </form>
         <div class="prop-card" aria-live="polite"><small class="pc-for"></small><b class="pc-title"></b><p class="pc-body"></p><ol><li>Uma conversa curta</li><li>Uma primeira tela funcionando</li><li>Ajustes e no ar</li></ol></div>
       </div>
+    </section>
+    <a class="next-card" href="#workspace"><small>Próximo</small><b>A workspace por trás disso</b><span aria-hidden="true">→</span></a>
+  </section>
+
+  <!-- ===================== WORKSPACE ===================== -->
+  <section class="page" data-page="workspace" aria-labelledby="h-ws" hidden>
+    <header class="cartaz cartaz-workspace">
+      <h2 id="h-ws" class="mega m9" data-title data-ink>Workspace</h2>
+      <p class="cartaz-dica rise">Uma pasta de trabalho que conhece o seu jeito. Você pede conversando, ela prepara, você decide.</p>
+    </header>
+
+    <section class="block">
+      <header class="section-head"><h3>Um dia com a Letícia</h3><p>A primeira workspace foi pensada para o trabalho dela, com marketing. Toque num pedido e veja o que acontece. É uma simulação.</p></header>
+      <div class="dia-grid"><fieldset class="seg dia"><legend class="sr">Pedido</legend></fieldset><div class="chat" aria-live="polite"></div></div>
+    </section>
+
+    <section class="block">
+      <header class="section-head"><h3>Quem faz o quê</h3><p>A máquina prepara. Gosto, relação e a palavra final continuam com gente.</p></header>
+      <ul class="ofertas papeis">
+        <li><b>Letícia</b><p>Pede do jeito dela, faz a arte, grava, aprova e decide quando publicar.</p><span>Não precisa decorar comando nenhum.</span></li>
+        <li><b>A conversa principal</b><p>Entende o pedido, pergunta o que falta, escolhe o caminho e escreve.</p><span>Não publica nada por conta própria.</span></li>
+        <li><b>Os revisores</b><p>Cada um olha uma coisa só: a voz, o roteiro, a arte ou o vídeo.</p><span>Quem revisa a arte não leu o pedido. Por isso enxerga.</span></li>
+        <li><b>A memória</b><p>Guarda a voz, os clientes, os preços e cada correção.</p><span>Corrigiu uma vez, vira regra.</span></li>
+      </ul>
+    </section>
+
+    <section class="block work">
+      <header class="section-head"><h3>Do pedido ao resultado</h3><p>O design-lab entra no meio: é o repertório visual que a workspace consulta antes de construir.</p></header>
+      <ol class="fluxo">
+        <li><b>Pedir</b><span>Do seu jeito, sem termo técnico.</span></li>
+        <li><b>Perguntar</b><span>O que falta vira pergunta curta. Número, depoimento e resultado nunca são inventados.</span></li>
+        <li><b>Escolher</b><span>O ramo aponta o estudo certo: tom, cor, espaço e quanto movimento cabe.</span></li>
+        <li><b>Construir</b><span>As peças prontas entram: gota, onda, molas, paleta.</span></li>
+        <li><b>Conferir</b><span>Um revisor que não viu o pedido olha só o resultado.</span></li>
+        <li><b>Aprovar</b><span>Uma pessoa decide. A correção vale para o próximo trabalho.</span></li>
+      </ol>
+    </section>
+
+    <section class="block">
+      <header class="section-head"><h3>Serve para outros ramos</h3><p>A estrutura é a mesma. Mudam a voz, os documentos e o que só a pessoa pode decidir.</p></header>
+      <fieldset class="seg ramos-ws"><legend class="sr">Ramo</legend></fieldset>
+      <dl class="ramo-ws" aria-live="polite"></dl>
+    </section>
+
+    <section class="block">
+      <header class="section-head"><h3>Como vira produto</h3></header>
+      <ul class="ofertas papeis">
+        <li><b>Nasce no uso</b><p>A melhoria surge de um pedido ou de uma correção de verdade.</p><span>Primeiro tem que ajudar a Letícia.</span></li>
+        <li><b>Fica neutra</b><p>Sai tudo que é pessoal: nomes, clientes, preços e manias.</p><span>O que é dela continua só com ela.</span></li>
+        <li><b>Aprende você</b><p>Na primeira conversa, a workspace nova pergunta quem você é e como fala.</p><span>Daí em diante, ela é sua.</span></li>
+      </ul>
     </section>
     <a class="next-card" href="#inicio"><small>De volta ao começo</small><b>Ver a gota sair do logo</b><span aria-hidden="true">→</span></a>
   </section>

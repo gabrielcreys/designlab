@@ -1,8 +1,9 @@
 /* Vidro: laboratório da gota (palavra, material, quantidade, cor), foto para mandar, e onde o vidro ajuda ou atrapalha. */
 import { cena, MAT } from '../cena.js';
+import { HEART } from '../coracao.js';
 import { compare } from '../compare.js';
 
-const COLORS = [['Céu', '#bcd5ea', '#12161c'], ['Fogo', '#e5432a', '#150705'], ['Noite', '#0d0c1a', '#ecebf5'], ['Osso', '#ebe6da', '#17171a'], ['Mata', '#1d4a39', '#f1ecdc'], ['Sol', '#f3b52f', '#1c1303']];
+const COLORS = [['Céu', '#bcd5ea', '#12161c'], ['Fogo', '#e5432a', '#150705'], ['Noite', '#0d0c1a', '#ecebf5'], ['Osso', '#ebe6da', '#17171a'], ['Mata', '#1d4a39', '#f1ecdc'], ['Sol', '#f3b52f', '#1c1303'], ['Rosa', '#f7c4d0', '#8f1236']];
 const LAYOUT = [
   null, null,
   [[-.78, -.2, .72], [.82, .25, .6]],
@@ -10,6 +11,7 @@ const LAYOUT = [
   [[-.95, -.45, .54], [.1, -.75, .42], [.95, -.1, .56], [-.1, .65, .5]],
   [[-1.05, -.4, .5], [-.1, -.85, .4], [.95, -.45, .5], [.5, .6, .46], [-.55, .6, .42]],
   [[-1.1, -.55, .44], [0, -.85, .4], [1.1, -.5, .44], [1, .6, .4], [0, .75, .46], [-1, .65, .38]],
+  HEART,
 ];
 const state = { word: 'Vidro', mat: 'vidro', n: 1, size: .5, lift: .45, wave: .2, color: 0 };   // lembrado entre visitas à aba
 
@@ -34,7 +36,7 @@ export function mount(ctx) {
     pose: ({ t, W, H, U, narrow }) => ({
       x: W * (.5 + Math.sin(t * .34) * (state.n > 1 ? .03 : narrow ? .16 : .17)), y: H * (.5 + Math.sin(t * .5) * .02),
       R: U * mix(.13, .33, state.size) * (narrow ? 1.15 : 1), lift: mix(1.12, 2.3, state.lift), wobble: state.wave * .055,
-      mat: MAT[state.mat], shadow: state.mat === 'bolha' ? .4 : 1, k: state.n > 1 ? .13 : .2, drops: LAYOUT[state.n],
+      mat: MAT[state.mat], ink: state.n === 7 ? [.72, .012, .06] : undefined, shadow: state.mat === 'bolha' ? .4 : 1, k: state.n > 1 ? .13 : .2, drops: LAYOUT[state.n],
     }),
   });
   if (!scene.ok) form.classList.add('no-gl');
@@ -48,7 +50,7 @@ export function mount(ctx) {
   on(form, 'submit', e => e.preventDefault());
   on(form, 'input', e => {
     const { name, value } = e.target;
-    if (name === 'word') { clearTimeout(wt); wt = setTimeout(() => { state.word = value || 'Vidro'; fit(); scene.repaint(); }, 90); return; }
+    if (name === 'word') { clearTimeout(wt); wt = setTimeout(() => { state.word = value || 'Vidro'; if (/^let[ií]cia/i.test(value.trim()) && state.n !== 7) { state.n = 7; form.n.value = 7; scene.redraw(); } fit(); scene.repaint(); }, 90); return; }
     state[name] = name === 'mat' ? value : +value;
     if (name === 'color') { paint(); scene.colors(); } else scene.redraw();
   });

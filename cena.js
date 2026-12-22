@@ -121,7 +121,7 @@ export function cena(stage, o = {}) {
     for (let q = 0; q < balls.length; q++) balls[q] = P[q];
     const speed = o.gravity ? 0 : Math.hypot(V[0], V[1]) / Math.max(p.R, 1);
     const ok = g.render({ balls, R: p.R, k: Math.max(p.R * p.k, .6), lift: p.R * p.lift, mat: p.mat, time: clock, wipe: [0, 0, 0], tap, a: side, b: side,
-      wobble: Math.min(p.wobble + speed * .003, .05), shadow: p.shadow, ...extra });
+      wobble: Math.min(p.wobble + speed * .003, .05), shadow: p.shadow, ink: p.ink, ...extra });
     if (o.handle) { const r = p.R * 1.06; o.handle.style.cssText = `width:${r * 2}px;height:${r * 2}px;transform:translate(${P[0] - r}px,${P[1] - r}px)`; }
     return ok;
   }
@@ -187,6 +187,8 @@ export function cena(stage, o = {}) {
     for (let j = 0; j < N; j++) V[j * 3 + 1] -= Math.abs(d) * (5 + j * 1.5);
   }, { passive: true });
   on(document.documentElement, 'themechange', () => { colors(); if (calm) still(); });
+
+  on(canvas, 'gota:voltou', () => { measure(); repaint(); });
 
   canvas.hidden = false; g.clear(); measure(); repaint();
   const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible && !calm && !raf) raf = requestAnimationFrame(frame); }, { rootMargin: '60px' });
