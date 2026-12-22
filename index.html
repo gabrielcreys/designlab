@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>design·lab, caderno de movimento</title>
+<meta name="description" content="Uma gota que sai do logo, vira vidro, mercúrio e bolha, e mostra como o movimento ajuda qualquer negócio.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="design·lab">
+<meta property="og:title" content="design·lab: puxe a gota">
+<meta property="og:description" content="Uma gota que sai do logo e vira vidro, mercúrio e bolha. Escreva seu nome embaixo dela.">
+<meta property="og:url" content="https://gabrielcreys.github.io/designlab/">
+<meta property="og:image" content="https://gabrielcreys.github.io/designlab/assets/previa.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icone-180.png">
+<script>
+  // aplica tema e preferência de movimento antes de pintar (evita piscar)
+  try { const d = document.documentElement, t = localStorage.getItem('design-lab:theme'), m = localStorage.getItem('design-lab:motion');
+        if (t) d.dataset.theme = t; if (m) d.dataset.motion = m; } catch {}
+</script>
+<link rel="stylesheet" href="tokens/tokens.css">
+<link rel="stylesheet" href="lib/effects.css">
+<link rel="stylesheet" href="app.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main" id="skip">Pular para o conteúdo</a>
+
+<header class="topbar">
+  <a class="wordmark" href="#inicio" aria-label="design·lab, início">design<span aria-hidden="true"></span>lab</a>
+  <nav class="tabs" id="tabs" aria-label="Seções">
+    <a href="#inicio" data-tab="inicio"><span>Início</span></a>
+    <a href="#vidro" data-tab="vidro"><span>Vidro</span></a>
+    <a href="#transicoes" data-tab="transicoes"><span>Transições</span></a>
+    <a href="#movimento" data-tab="movimento"><span>Movimento</span></a>
+    <a href="#paleta" data-tab="paleta"><span>Paleta</span></a>
+    <a href="#estudos" data-tab="estudos"><span>Estudos</span></a>
+    <a href="#pratica" data-tab="pratica"><span>Na prática</span></a>
+    <span class="tab-pill" aria-hidden="true"><i class="tab-progress"></i></span>
+  </nav>
+  <div class="topbar-actions">
+    <button class="icon-btn motion-toggle" id="motion" aria-pressed="true" aria-label="Animações" title="Animações">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="w1" d="M3 12c2.5-5 5.5-5 8 0s5.5 5 8 0"/><path class="w2" d="M3 18c2.5-3 5.5-3 8 0s5.5 3 8 0"/></svg>
+    </button>
+    <button class="icon-btn theme-toggle" id="theme" aria-label="Alternar tema claro ou escuro">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <mask id="moon-cut"><rect width="24" height="24" fill="#fff"/><circle class="moon-bite" cx="24" cy="4" r="8" fill="#000"/></mask>
+        <circle class="sun-core" cx="12" cy="12" r="5" mask="url(#moon-cut)"/>
+        <g class="sun-rays"><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></g>
+      </svg>
+    </button>
+    <button class="icon-btn menu-btn" id="menu-btn" aria-label="Abrir menu" aria-expanded="false" aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16M4 15h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<dialog class="menu" id="menu" aria-label="Menu">
+  <div class="menu-top"><span class="wordmark">design<span aria-hidden="true"></span>lab</span>
+    <button class="icon-btn" data-close aria-label="Fechar menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <nav aria-label="Seções">
+    <a href="#inicio">Início</a><a href="#vidro">Vidro</a><a href="#transicoes">Transições</a><a href="#movimento">Movimento</a><a href="#paleta">Paleta</a><a href="#estudos">Estudos</a><a href="#pratica">Na prática</a>
+  </nav>
+</dialog>
+
+<!-- anel do espectro da troca de aba (só existe durante a transição) -->
+<div class="vt-ring" aria-hidden="true"></div>
+
+<main id="main" tabindex="-1">
+
+  <!-- ===================== INÍCIO ===================== -->
+  <section class="page" data-page="inicio" aria-labelledby="h-inicio">
+    <div class="story">
+      <div class="story-stage">
+        <section class="act act-inicio" data-act="inicio" data-len="1.05">
+          <h1 id="h-inicio" class="mega" data-title data-ink>Movimento<br>é interface.</h1>
+          <div class="act-foot">
+            <p class="rise">Um caderno aberto de técnicas de movimento. Cada efeito foi escrito à mão, pesa pouco e vem com o estudo que explica o porquê.</p>
+            <div class="hero-actions rise">
+              <a class="btn btn-ink" href="#vidro">Brincar com a gota</a>
+              <a class="btn btn-line" href="#pratica">Ver na prática</a>
+            </div>
+          </div>
+        </section>
+
+        <section class="act act-leitura" data-act="leitura" data-len="2" aria-label="Manifesto">
+          <p class="lit" data-split data-ink>Um site parado é um folheto. Quando cada toque tem resposta e cada tela sabe de onde veio, a interface deixa de parecer gerada.</p>
+        </section>
+
+        <section class="act act-vidro" data-act="vidro" data-len="1.35">
+          <h2 class="mega m5" data-ink>Vidro</h2>
+          <div class="act-foot"><p>A luz entra, entorta e sai separada em cores. <span class="only-live">Puxe a gota e solte.</span></p></div>
+        </section>
+
+        <section class="act act-mercurio" data-act="mercurio" data-len="1.35">
+          <h2 class="mega m8" data-ink>Mercúrio</h2>
+          <div class="act-foot"><p>Nada atravessa. Ele devolve a sala inteira, torta, e a palavra aparece na borda.</p></div>
+        </section>
+
+        <section class="act act-bolha" data-act="bolha" data-len="1.35">
+          <h2 class="mega m5" data-ink>Bolha</h2>
+          <div class="act-foot"><p>A cor não é tinta. É a espessura da parede, mais fina que um fio de cabelo.</p></div>
+        </section>
+
+        <section class="act act-regras" data-act="regras" data-len="3.8" aria-label="Seis regras">
+          <ol class="rules">
+            <li><b>Um acento por tela.</b><span>A cor forte aponta a próxima ação. O resto é tinta e papel.</span></li>
+            <li><b>Responder em 100 ms.</b><span>O toque afunda na hora. A volta vem com mola.</span></li>
+            <li><b>Sair do ponto tocado.</b><span>Transição nasce de onde a mão estava, não do centro.</span></li>
+            <li><b>Entrar macio, sair rápido.</b><span>Chegar leva meio segundo. Sair, metade disso.</span></li>
+            <li><b>Mexer só no que é barato.</b><span>Posição e opacidade rodam na GPU. Largura e sombra custam quadros.</span></li>
+            <li><b>Calmo não é parado.</b><span>Quem pede menos movimento recebe fades curtos. Nada some, nada quebra.</span></li>
+          </ol>
+        </section>
+
+        <section class="act act-fim" data-act="fim" data-len="1.3">
+          <h2 class="mega m-fim" data-ink>Tudo saiu<br>de um ponto.</h2>
+          <div class="act-foot"><p class="only-live">Ele volta para o logo quando a história acaba. Role para cima e ele sai de novo.</p></div>
+        </section>
+
+      </div>
+    </div>
+
+    <a class="next-card" href="#vidro"><small>Próximo</small><b>Escreva seu nome no vidro</b><span aria-hidden="true">→</span></a>
+  </section>
+
+  <!-- ===================== VIDRO ===================== -->
+  <section class="page" data-page="vidro" aria-labelledby="h-vidro" hidden>
+    <header class="cartaz cartaz-vidro">
+      <h2 id="h-vidro" class="mega lab-word" data-title data-ink>Vidro</h2>
+      <div class="gota-handle" tabindex="0" role="img" aria-label="Gota. Arraste, ou use as setas para empurrar."></div>
+    </header>
+
+    <form class="lab rise" aria-label="Laboratório da gota">
+      <div class="lab-main">
+        <label class="field"><span>Escreva um nome</span><input type="text" name="word" maxlength="18" autocomplete="off" spellcheck="false" placeholder="Seu nome aqui"></label>
+        <fieldset class="seg"><legend>Matéria</legend>
+          <label><input type="radio" name="mat" value="vidro" checked><span>Vidro</span></label><label><input type="radio" name="mat" value="mercurio"><span>Mercúrio</span></label><label><input type="radio" name="mat" value="bolha"><span>Bolha</span></label><label><input type="radio" name="mat" value="laca"><span>Laca</span></label>
+        </fieldset>
+        <fieldset class="seg"><legend>Gotas</legend>
+          <label><input type="radio" name="n" value="1" checked><span>1</span></label><label><input type="radio" name="n" value="2"><span>2</span></label><label><input type="radio" name="n" value="3"><span>3</span></label><label><input type="radio" name="n" value="4"><span>4</span></label><label><input type="radio" name="n" value="5"><span>5</span></label><label><input type="radio" name="n" value="6"><span>6</span></label>
+        </fieldset>
+      </div>
+      <div class="lab-side">
+        <label class="sl"><span>Tamanho</span><input type="range" name="size" min="0" max="1" step="0.01"></label>
+        <label class="sl"><span>Distância do papel</span><input type="range" name="lift" min="0" max="1" step="0.01"></label>
+        <label class="sl"><span>Ondas</span><input type="range" name="wave" min="0" max="1" step="0.01"></label>
+        <fieldset class="lab-cor"><legend>Papel</legend><div class="lab-colors"></div></fieldset>
+      </div>
+      <button class="btn btn-ink" type="button" id="lab-save">Guardar meu cartaz</button>
+    </form>
+
+    <section class="block">
+      <header class="section-head"><h3>Vidro não é enfeite</h3><p>Arraste o divisor. À esquerda, vidro em tudo: a letra some na foto. À direita, vidro só no que se toca.</p></header>
+      <div class="cmp cmp-player">
+        <div class="cmp-b"><div class="player good"><div class="pl-art"></div><div class="pl-info"><b>Maré baixa</b><span>Banda Quintal</span></div><div class="pl-line"><i></i></div><div class="pl-bar"><span></span><span class="big"></span><span></span></div></div></div>
+        <div class="cmp-a"><div class="player bad"><div class="pl-art"></div><div class="pl-info"><b>Maré baixa</b><span>Banda Quintal</span></div><div class="pl-line"><i></i></div><div class="pl-bar"><span></span><span class="big"></span><span></span></div></div></div>
+        <i class="cmp-line" aria-hidden="true"></i>
+        <input type="range" min="0" max="100" value="50" aria-label="Comparar vidro em tudo com vidro só nos controles">
+      </div>
+      <ul class="notes"><li><b>Tem texto em cima?</b> Desfoque forte e uma camada de cor por baixo.</li><li><b>É só um botão sobre foto?</b> Pode ser quase transparente.</li><li><b>O controle está em repouso?</b> Deixe sólido. O vidro aparece no toque.</li></ul>
+    </section>
+
+    <a class="next-card" href="#transicoes"><small>Próximo</small><b>Transições que saem do toque</b><span aria-hidden="true">→</span></a>
+  </section>
+
+  <!-- ===================== TRANSIÇÕES ===================== -->
+  <section class="page" data-page="transicoes" aria-labelledby="h-trans" hidden>
+    <header class="cartaz cartaz-transicoes">
+      <h2 id="h-trans" class="mega m10" data-title data-ink>Transições</h2>
+      <div class="act-foot"><p class="rise">Transição boa responde a uma pergunta: o que mudou e de onde veio.</p></div>
+    </header>
+
+    <div class="grid-2">
+      <article class="demo rise">
+        <h3>Onda de confirmação</h3>
+        <p class="demo-note">A tela recua até o seu dedo e a confirmação se espalha a partir dele.</p>
+        <div class="pay" id="pay"></div>
+      </article>
+
+      <article class="demo rise">
+        <h3>Botão vira resposta</h3>
+        <p class="demo-note">Em vez de abrir outra tela, o próprio botão cresce e pergunta. Serve para reserva, orçamento e agendamento.</p>
+        <div class="reserva" id="reserva"></div>
+      </article>
+
+      <article class="demo rise">
+        <h3>Lista que se organiza</h3>
+        <p class="demo-note">Cada item viaja até o lugar novo. Você não perde de vista o que estava olhando.</p>
+        <fieldset class="seg" id="ordem-por"><legend class="sr">Ordenar por</legend>
+          <label><input type="radio" name="ordem" value="n"><span>Nome</span></label><label><input type="radio" name="ordem" value="p"><span>Preço</span></label><label><input type="radio" name="ordem" value="m"><span>Mais rápido</span></label></fieldset>
+        <ul class="ordem" id="ordem"></ul>
+      </article>
+
+      <article class="demo rise">
+        <h3>Cartão vira página</h3>
+        <p class="demo-note">A capa cresce e vira a página. Nada some, nada pula.</p>
+        <div class="albums" id="albums"></div>
+      </article>
+
+      <article class="demo rise">
+        <h3>Imagem chegando</h3>
+        <p class="demo-note">Primeiro o esboço em blocos, depois o detalhe, como uma foto que carrega bem.</p>
+        <canvas class="pixel" id="pixel" aria-label="Paisagem ao entardecer, revelada em blocos" role="img"></canvas>
+        <button class="btn btn-quiet small" id="pixel-btn">De novo</button>
+      </article>
+
+      <article class="demo rise">
+        <h3>Cortina</h3>
+        <p class="demo-note">A imagem sobe como uma cortina, sem empurrar nada em volta.</p>
+        <div class="curtain" id="curtain"><div class="curtain-art"></div></div>
+        <button class="btn btn-quiet small" id="curtain-btn">De novo</button>
+      </article>
+
+      <article class="demo demo-wide rise">
+        <h3>Dia e noite</h3>
+        <p class="demo-note">A noite nasce do botão que você tocou.</p>
+        <div class="daynight"><button class="btn btn-accent" id="theme-2">Apagar a luz</button></div>
+      </article>
+    </div>
+    <div class="connect" aria-label="Três telas de um pedido que se encaixam ao rolar">
+      <div class="connect-sticky">
+        <div class="screen s1">
+          <b>Pedido</b><span>3 itens</span>
+          <ul class="screen-list"><li><i class="dot d1"></i>Café 250 g<em>R$ 68</em></li><li><i class="dot d2"></i>Filtro de papel<em>R$ 22</em></li><li><i class="dot d3"></i>Caneca<em>R$ 158</em></li></ul>
+          <span class="screen-total">Total <em>R$ 248</em></span>
+        </div>
+        <div class="screen s2">
+          <b>Pagamento</b><span>Cartão final 4821</span>
+          <div class="screen-card"><small>Crédito</small><b>•••• 4821</b></div>
+          <span class="screen-btn">Pagar R$ 248</span>
+        </div>
+        <div class="screen s3">
+          <b>Pronto</b><span>Chega amanhã, até 18h</span>
+          <i class="ok" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9"/></svg></i>
+        </div>
+        <p class="connect-caption">Três telas, um gesto.</p>
+      </div>
+    </div>
+
+    <a class="next-card" href="#movimento"><small>Próximo</small><b>Coisas com peso</b><span aria-hidden="true">→</span></a>
+  </section>
+
+  <!-- ===================== MOVIMENTO ===================== -->
+  <section class="page" data-page="movimento" aria-labelledby="h-mov" hidden>
+    <header class="cartaz cartaz-movimento">
+      <h2 id="h-mov" class="mega m10" data-title data-ink>Movimento</h2>
+      <p class="cartaz-dica rise">Jogue as gotas. Elas têm peso, batem e se juntam.</p>
+    </header>
+
+    <section class="block">
+      <header class="section-head"><h3>Monte a sua mola</h3><p>Dois controles bastam: em quanto tempo responde e quanto quica. Copie o CSS e use em qualquer site.</p></header>
+      <form class="mola" onsubmit="return false">
+        <div class="mola-graf"><svg viewBox="0 0 300 130" preserveAspectRatio="none" aria-hidden="true"><path class="mola-eixo" d="M0 110H300M0 34H300"/><path class="mola-path" vector-effect="non-scaling-stroke"/></svg></div>
+        <div class="mola-ctl">
+          <label class="sl"><span>Resposta <output data-o="resp"></output></span><input type="range" name="resp" min="0.15" max="1" step="0.01" value="0.42"></label>
+          <label class="sl"><span>Quique <output data-o="quique"></output></span><input type="range" name="quique" min="0" max="0.8" step="0.01" value="0.35"></label>
+          <div class="mola-btns"><button class="btn btn-ink" type="button" id="mola-go">Soltar</button><button class="btn btn-line" type="button" id="mola-copy">Copiar CSS</button></div>
+        </div>
+        <div class="track mola-track"><span class="ball mola-ball"></span></div>
+      </form>
+    </section>
+
+    <div class="grid-2">
+      <article class="demo rise">
+        <h3>Três molas</h3>
+        <p class="demo-note">Mesma distância, três temperamentos.</p>
+        <div class="springs" id="springs">
+          <div class="spring-row"><em title="rigidez 480, amortecimento 34">rápida</em><div class="track"><span class="ball" data-spring="snappy"></span></div></div>
+          <div class="spring-row"><em title="rigidez 190, amortecimento 26">suave</em><div class="track"><span class="ball" data-spring="smooth"></span></div></div>
+          <div class="spring-row"><em title="rigidez 320, amortecimento 17">elástica</em><div class="track"><span class="ball" data-spring="bouncy"></span></div></div>
+        </div>
+        <button class="btn btn-quiet small" id="springs-btn">Soltar</button>
+      </article>
+
+      <article class="demo rise">
+        <h3>Enquanto pensa</h3>
+        <p class="demo-note">A esfera gira enquanto trabalha e se desfaz quando termina.</p>
+        <form class="prompt beam" id="prompt" data-paused>
+          <label class="sr" for="prompt-text">Descreva o que gerar</label>
+          <textarea id="prompt-text" rows="2">Um filme de 20 s apresentando o app, cortes secos e trilha leve</textarea>
+          <div class="prompt-row">
+            <canvas class="orb" id="orb" aria-hidden="true"></canvas>
+            <span class="prompt-status" id="prompt-status" aria-live="polite">Pronto para gerar</span>
+            <button class="btn btn-accent small" type="submit">Gerar</button>
+          </div>
+        </form>
+      </article>
+
+      <article class="demo rise">
+        <h3>Ouvindo</h3>
+        <p class="demo-note">A luz sobe com a voz. Cada faixa de som puxa uma cor.</p>
+        <div class="listen" id="listen">
+          <span class="listen-label" id="listen-label">Ouvindo…</span>
+          <div class="listen-row">
+            <button class="btn btn-quiet small" id="voice-sim">Ouvir uma frase</button>
+            <button class="btn btn-quiet small" id="voice-mic">Usar o microfone</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="demo rise">
+        <h3>Menu que escorre</h3>
+        <p class="demo-note">As bolhas se fundem como gota d'água.</p>
+        <div class="goo-stage" id="goo">
+          <div class="goo-layer" aria-hidden="true"><i class="b0"></i><i class="b1"></i><i class="b2"></i><i class="b3"></i></div>
+          <div class="goo-ui">
+            <button class="goo-btn g1" aria-label="Foto" tabindex="-1"><svg viewBox="0 0 24 24"><rect x="3.5" y="6" width="17" height="13" rx="3"/><circle cx="12" cy="12.5" r="3.2"/><path d="M8.5 6l1.2-2h4.6l1.2 2"/></svg></button>
+            <button class="goo-btn g2" aria-label="Anexo" tabindex="-1"><svg viewBox="0 0 24 24"><path d="M16.5 7.5l-7 7a2.5 2.5 0 0 0 3.5 3.5l7.5-7.5a4.5 4.5 0 0 0-6.4-6.4L6.6 11.6a6 6 0 0 0 8.5 8.5l5.4-5.4"/></svg></button>
+            <button class="goo-btn g3" aria-label="Áudio" tabindex="-1"><svg viewBox="0 0 24 24"><rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v2.5"/></svg></button>
+            <button class="goo-main" id="goo-main" aria-expanded="false" aria-label="Abrir ações"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+          </div>
+        </div>
+      </article>
+
+      <article class="demo demo-wide rise">
+        <h3>Metal líquido</h3>
+        <p class="demo-note">Passe o mouse e aperte. O metal cede.</p>
+        <div class="metal-row">
+          <button class="metal-btn" data-tone="chrome" aria-label="Enviar, cromado"><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+          <button class="metal-btn" data-tone="spectral" aria-label="Enviar, espectral"><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+          <button class="metal-btn" data-tone="gold" aria-label="Enviar, ouro"><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+        </div>
+      </article>
+    </div>
+    <a class="next-card" href="#paleta"><small>Próximo</small><b>A nossa paleta</b><span aria-hidden="true">→</span></a>
+  </section>
+
+  <!-- ===================== PALETA ===================== -->
+  <section class="page" data-page="paleta" aria-labelledby="h-pal" hidden>
+    <header class="cartaz cartaz-paleta">
+      <h2 id="h-pal" class="mega m6" data-title data-ink>Paleta</h2>
+      <div class="act-foot"><p class="rise">Uma cor forte por tela. O resto é papel e tinta.</p></div>
+    </header>
+
+    <section class="block">
+      <header class="section-head"><h3>Coloque a cor de uma marca</h3><p>Arraste o matiz. O site inteiro acompanha, e a claridade fica travada para o texto continuar legível.</p></header>
+      <div class="marca-grid">
+        <form class="marca" onsubmit="return false">
+          <label class="sl hue"><span>Matiz</span><input type="range" name="h" min="0" max="360" step="1"></label>
+          <label class="sl"><span>Força</span><input type="range" name="c" min="0.02" max="0.19" step="0.005"></label>
+          <code id="marca-code"></code><p id="marca-ct" aria-live="polite"></p>
+          <div class="mola-btns"><button class="btn btn-ink" type="button" id="marca-copy">Copiar cor</button><button class="btn btn-line" type="button" id="marca-reset">Voltar ao azul</button></div>
+        </form>
+        <div class="marca-demo" aria-hidden="true">
+          <small>Exemplo</small><b>Seu pedido saiu para entrega</b><p>Chega hoje, entre 14h e 16h.</p>
+          <div class="md-bar"><i></i></div><div class="md-row"><span class="md-btn">Acompanhar</span><span class="md-link">Falar com a loja</span></div>
+        </div>
+      </div>
+    </section>
+
+    <h3 class="sub rise">Cores do laboratório</h3>
+    <div class="swatches rise" id="swatches"></div>
+    <h3 class="sub rise">Curvas e molas</h3>
+    <div class="motion-tokens rise" id="motion-tokens"></div>
+    <a class="next-card" href="#estudos"><small>Próximo</small><b>O que lemos para chegar aqui</b><span aria-hidden="true">→</span></a>
+  </section>
+
+  <!-- ===================== ESTUDOS ===================== -->
+  <section class="page" data-page="estudos" aria-labelledby="h-est" hidden>
+    <header class="cartaz cartaz-estudos">
+      <h2 id="h-est" class="mega m8" data-title data-ink>Estudos</h2>
+      <div class="act-foot"><p class="rise">O que lemos, testamos e guardamos. Com as fontes.</p></div>
+    </header>
+    <div class="rise" id="study-view"></div>
+    <a class="next-card est-next" href="#pratica"><small>Próximo</small><b>Como isso ajuda um negócio</b><span aria-hidden="true">→</span></a>
+  </section>
+
+  <!-- ===================== NA PRÁTICA ===================== -->
+  <section class="page" data-page="pratica" aria-labelledby="h-pra" hidden>
+    <header class="cartaz cartaz-pratica">
+      <h2 id="h-pra" class="mega m-pra" data-title data-ink>Na<br>prática</h2>
+      <div class="act-foot"><p class="rise">A mesma técnica serve para a clínica, o restaurante e o escritório. Muda o que ela precisa dizer.</p></div>
+    </header>
+
+    <section class="block">
+      <header class="section-head"><h3>Troque o ramo</h3><p>Seis negócios inventados, seis jeitos de vender. Toque nos botões: a tela funciona.</p></header>
+      <fieldset class="seg ramos"><legend class="sr">Ramo</legend></fieldset>
+      <div class="ramo-grid">
+        <div class="phone"><div class="phone-screen"></div></div>
+        <div><h4 class="ramo-t">O que está vendendo aqui</h4><ol class="ramo-why"></ol></div>
+      </div>
+    </section>
+
+    <section class="block">
+      <header class="section-head"><h3>O mesmo negócio, duas primeiras impressões</h3><p>Arraste. O texto genérico podia ser de qualquer um. O outro só podia ser dela.</p></header>
+      <div class="cmp cmp-site">
+        <div class="cmp-b"><div class="ba depois"><span>Oficina do Zeca</span><b>Seu carro pronto até as seis.</b><p>Deixe de manhã. Mandamos foto do problema e o preço antes de mexer.</p><i>Mandar foto do carro</i></div></div>
+        <div class="cmp-a"><div class="ba antes"><span>Oficina do Zeca</span><b>Soluções automotivas inovadoras</b><p>Qualidade, confiança e excelência para levar você ao próximo nível.</p><i>Saiba mais</i></div></div>
+        <i class="cmp-line" aria-hidden="true"></i>
+        <input type="range" min="0" max="100" value="50" aria-label="Comparar antes e depois">
+      </div>
+    </section>
+
+    <section class="block">
+      <header class="section-head"><h3>O que dá para entregar</h3><p>Cada peça começa pequena e já serve sozinha.</p></header>
+      <ul class="ofertas">
+        <li><b>Página de apresentação</b><p>Para quem hoje manda um PDF ou só o Instagram.</p><span>Primeira entrega: a abertura funcionando no celular.</span></li>
+        <li><b>Proposta que se mexe</b><p>Para quem fecha contrato depois da reunião e concorre com três orçamentos iguais.</p><span>Primeira entrega: capa, solução e próximo passo.</span></li>
+        <li><b>Cardápio ou catálogo</b><p>Para restaurante, loja e serviço com muitas opções.</p><span>Primeira entrega: uma categoria completa.</span></li>
+        <li><b>Pedido e agendamento</b><p>Para quem perde cliente na troca de mensagens.</p><span>Primeira entrega: um caminho, do botão à confirmação.</span></li>
+        <li><b>Marca em movimento</b><p>Logo, cores, curvas e transições com regra, para tudo parecer da mesma casa.</p><span>Primeira entrega: paleta e três movimentos.</span></li>
+        <li><b>Painel da equipe</b><p>Para tirar o trabalho da planilha e do grupo de mensagens.</p><span>Primeira entrega: a tela do que fazer hoje.</span></li>
+      </ul>
+    </section>
+
+    <section class="block work">
+      <header class="section-head"><h3>Dentro de uma workspace com IA</h3><p>Uma workspace é a pasta de trabalho que conhece a voz, os clientes e as regras de quem usa. O design-lab entra como o repertório visual dela.</p></header>
+      <ol class="fluxo">
+        <li><b>Pedir</b><span>"Quero uma página para a clínica." Do seu jeito, sem termo técnico.</span></li>
+        <li><b>Perguntar</b><span>O que falta vira pergunta curta. Nada é inventado: número, depoimento ou resultado.</span></li>
+        <li><b>Escolher</b><span>O ramo aponta o estudo certo: tom, cor, espaço e quanto movimento cabe.</span></li>
+        <li><b>Construir</b><span>As peças prontas entram: gota, onda, molas, paleta. A primeira tela sai funcionando.</span></li>
+        <li><b>Conferir</b><span>Um revisor que não viu o pedido olha só o resultado, no celular e no computador.</span></li>
+        <li><b>Aprovar</b><span>Quem decide é uma pessoa. A correção vira regra para o próximo trabalho.</span></li>
+      </ol>
+      <div class="serve"><h4>Não é só para marketing</h4><p>O que muda de um ramo para outro é a voz e o vocabulário. O caminho é o mesmo.</p>
+        <ul><li><b>Clínica</b> orientação ao paciente e agenda</li><li><b>Escritório</b> proposta, relatório e triagem</li><li><b>Restaurante</b> cardápio da semana e reserva</li><li><b>Imobiliária</b> ficha do imóvel e visita</li><li><b>Escola</b> comunicado e matrícula</li><li><b>Oficina</b> orçamento com foto e prazo</li></ul></div>
+    </section>
+
+    <section class="block">
+      <header class="section-head"><h3>Monte uma proposta agora</h3><p>Preencha e mande. O que você digita fica só no seu aparelho.</p></header>
+      <div class="prop">
+        <form class="prop-form">
+          <label class="field"><span>Nome do negócio</span><input type="text" name="neg" maxlength="32" autocomplete="off" placeholder="Padaria da Praça"></label>
+          <label class="field"><span>Quem vai receber</span><input type="text" name="quem" maxlength="24" autocomplete="off" placeholder="Rita"></label>
+          <label class="field"><span>Ramo</span><select name="ramo"></select></label>
+          <label class="field"><span>O que essa pessoa quer</span><select name="obj"></select></label>
+          <div class="mola-btns"><a class="btn btn-ink" id="prop-wa" target="_blank" rel="noopener">Abrir no WhatsApp</a><button class="btn btn-line" type="button" id="prop-copy">Copiar mensagem</button></div>
+        </form>
+        <div class="prop-card" aria-live="polite"><small class="pc-for"></small><b class="pc-title"></b><p class="pc-body"></p><ol><li>Uma conversa curta</li><li>Uma primeira tela funcionando</li><li>Ajustes e no ar</li></ol></div>
+      </div>
+    </section>
+    <a class="next-card" href="#inicio"><small>De volta ao começo</small><b>Ver a gota sair do logo</b><span aria-hidden="true">→</span></a>
+  </section>
+</main>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="goo"><feGaussianBlur in="SourceGraphic" stdDeviation="9" result="b"/>
+    <feColorMatrix in="b" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -10"/></filter>
+</svg>
+</body>
+</html>

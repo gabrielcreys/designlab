@@ -1,0 +1,146 @@
+/*
+ * design-lab · tokens
+ * Paleta, tipografia, espaço, raios e movimento. Tema claro por padrão;
+ * escuro com [data-theme="dark"] no <html> (ou automático pelo sistema, se não houver escolha).
+ *
+ * Regras (ver estudos/05-estilo-apple.md e 04-anti-cara-de-ia.md):
+ *  - UM acento por tela. Os tons "onda" só aparecem em movimento (bordas, brilhos).
+ *  - Nada de preto puro nem branco puro em texto grande; nada de gradiente roxo→azul.
+ *  - Duas famílias tipográficas no máximo (aqui: sistema + mono).
+ */
+
+:root {
+  /* ---------- Cor: neutros (claro) ---------- */
+  --canvas:        #f6f6f3;   /* fundo da página: papel levemente quente */
+  --surface:       #ffffff;   /* cartões */
+  --surface-2:     #efeeea;   /* blocos secundários, trilhos */
+  --ink:           #17171a;   /* texto principal */
+  --ink-2:         #5d5d66;   /* texto secundário */
+  --ink-3:         #6e6e76;   /* legendas (≥ 4.5:1 sobre o fundo) */
+  --hairline:      rgb(23 23 26 / 0.09);
+  --hairline-2:    rgb(23 23 26 / 0.16);
+
+  /* ---------- Cor: acento único ---------- */
+  --accent:        oklch(53% 0.19 255);     /* "Azul Lab" (≥ 4.5:1 sobre o fundo) */
+  --accent-ink:    #ffffff;                 /* texto sobre o acento */
+  --accent-soft:   oklch(53% 0.19 255 / 0.12);
+  --focus:         oklch(62% 0.2 255);
+
+  /* ---------- Cor: estados ---------- */
+  --positive:      oklch(64% 0.15 150);
+  --warning:       oklch(78% 0.15 80);
+  --negative:      oklch(60% 0.2 25);
+
+  /* ---------- Cor: espectro de movimento (só em efeitos) ---------- */
+  --wave-1: oklch(72% 0.17 30);    /* coral */
+  --wave-2: oklch(82% 0.15 85);    /* âmbar */
+  --wave-3: oklch(78% 0.15 160);   /* menta */
+  --wave-4: oklch(68% 0.16 240);   /* céu */
+  --wave-5: oklch(62% 0.2 300);    /* orquídea */
+
+  /* ---------- Materiais ---------- */
+  --glass-tint:    rgb(255 255 255 / 0.38);
+  --glass-edge:    rgb(255 255 255 / 0.75);
+  --glass-shadow:  0 1px 1px rgb(0 0 0 / 0.04), 0 8px 28px rgb(20 20 40 / 0.12);
+  --shadow-card:   0 1px 2px rgb(0 0 0 / 0.04), 0 12px 32px -8px rgb(20 20 40 / 0.14);
+  --shadow-float:  0 2px 4px rgb(0 0 0 / 0.06), 0 24px 60px -12px rgb(20 20 40 / 0.28);
+
+  /* ---------- Tipografia ---------- */
+  --font-sans: "SF Pro Display", "SF Pro Text", -apple-system, BlinkMacSystemFont,
+               "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "SF Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
+  /* escala 1.25 a partir de 17px (corpo de leitura confortável) */
+  --text-xs:   12px;
+  --text-sm:   14px;
+  --text-md:   17px;
+  --text-lg:   21px;
+  --text-xl:   28px;
+  --text-2xl:  40px;
+  --text-3xl:  clamp(44px, 7vw, 80px);
+  --text-hero: clamp(52px, 10vw, 128px);
+  --tracking-tight: -0.035em;   /* títulos grandes ficam mais justos */
+  --tracking-text:  -0.011em;
+  --leading-tight: 1.05;
+  --leading-text:  1.5;
+  --measure: 62ch;              /* largura ideal de leitura (45–75ch) */
+
+  /* ---------- Espaço (base 4 / ritmo 8) ---------- */
+  --s-1: 4px;  --s-2: 8px;  --s-3: 12px; --s-4: 16px; --s-5: 24px;
+  --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 96px; --s-10: 144px;
+
+  /* ---------- Raios ---------- */
+  --r-xs: 6px; --r-sm: 10px; --r-md: 14px; --r-lg: 22px; --r-xl: 32px; --r-pill: 999px;
+
+  /* ---------- Movimento ---------- */
+  /* curvas */
+  --ease-out:     cubic-bezier(0.22, 1, 0.36, 1);   /* entradas e respostas: chega macio */
+  --ease-enter:   cubic-bezier(0.16, 1, 0.3, 1);    /* entradas mais longas (hero, telas) */
+  --ease-exit:    cubic-bezier(0.7, 0, 0.84, 0);    /* saídas: acelera para fora */
+  --ease-move:    cubic-bezier(0.65, 0, 0.35, 1);   /* mudança de lugar dentro da tela */
+  --ease-reveal:  cubic-bezier(0.77, 0, 0.175, 1);  /* cortinas e máscaras (clip-path) */
+  --ease-pop:     cubic-bezier(0.34, 1.56, 0.64, 1);/* ícone de confirmação, com overshoot */
+  /* molas: valores CSS linear() gerados por lib/motion.js; aqui o fallback */
+  --spring-snappy: var(--ease-out);
+  --spring-smooth: var(--ease-out);
+  --spring-bouncy: var(--ease-pop);
+  --spring-snappy-ms: 320ms;
+  --spring-smooth-ms: 520ms;
+  --spring-bouncy-ms: 640ms;
+  /* durações */
+  --dur-instant: 100ms;  /* hover, cor */
+  --dur-fast:    180ms;  /* pressionar, tooltips */
+  --dur-base:    260ms;  /* a maioria das transições de UI */
+  --dur-slow:    420ms;  /* troca de tela, painéis */
+  --dur-hero:    720ms;  /* entrada de hero, cortinas */
+  /* gestos */
+  --press-scale: 0.97;
+  --stagger:     50ms;
+}
+
+/* ---------- Tema escuro ---------- */
+:root[data-theme="dark"] {
+  --canvas:        #0c0c0e;
+  --surface:       #17171a;
+  --surface-2:     #202024;
+  --ink:           #f3f3f0;
+  --ink-2:         #a6a6ae;
+  --ink-3:         #8a8a92;
+  --hairline:      rgb(255 255 255 / 0.09);
+  --hairline-2:    rgb(255 255 255 / 0.16);
+  --accent:        oklch(68% 0.17 255);
+  --accent-ink:    #0c0c0e;
+  --accent-soft:   oklch(68% 0.17 255 / 0.16);
+  --focus:         oklch(72% 0.17 255);
+  --glass-tint:    rgb(40 40 46 / 0.42);
+  --glass-edge:    rgb(255 255 255 / 0.22);
+  --glass-shadow:  0 1px 1px rgb(0 0 0 / 0.3), 0 10px 32px rgb(0 0 0 / 0.45);
+  --shadow-card:   0 1px 2px rgb(0 0 0 / 0.4), 0 16px 40px -12px rgb(0 0 0 / 0.6);
+  --shadow-float:  0 2px 4px rgb(0 0 0 / 0.4), 0 30px 70px -14px rgb(0 0 0 / 0.75);
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --canvas: #0c0c0e; --surface: #17171a; --surface-2: #202024;
+    --ink: #f3f3f0; --ink-2: #a6a6ae; --ink-3: #8a8a92;
+    --hairline: rgb(255 255 255 / 0.09); --hairline-2: rgb(255 255 255 / 0.16);
+    --accent: oklch(68% 0.17 255); --accent-ink: #0c0c0e; --accent-soft: oklch(68% 0.17 255 / 0.16);
+    --glass-tint: rgb(40 40 46 / 0.42); --glass-edge: rgb(255 255 255 / 0.22);
+    color-scheme: dark;
+  }
+}
+
+/* ---------- Movimento reduzido ----------
+   Padrão: segue o sistema. <html data-motion="full"> força animações; "reduced" força o modo calmo.
+   No modo calmo nada "viaja": só fades curtos (troca de estado continua perceptível). */
+:root[data-motion="reduced"] {
+  --dur-instant: 0ms; --dur-fast: 120ms; --dur-base: 160ms; --dur-slow: 200ms; --dur-hero: 200ms;
+  --spring-snappy-ms: 160ms; --spring-smooth-ms: 200ms; --spring-bouncy-ms: 200ms;
+  --stagger: 0ms; --press-scale: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-motion="full"]) {
+    --dur-instant: 0ms; --dur-fast: 120ms; --dur-base: 160ms; --dur-slow: 200ms; --dur-hero: 200ms;
+    --spring-snappy-ms: 160ms; --spring-smooth-ms: 200ms; --spring-bouncy-ms: 200ms;
+    --stagger: 0ms; --press-scale: 1;
+  }
+}
