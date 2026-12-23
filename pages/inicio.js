@@ -3,7 +3,7 @@
    para o logo. Um palco preso (sticky) guarda os atos empilhados; cada ato novo se abre num círculo que nasce na gota.
    Sem WebGL2 ou no modo calmo, os mesmos atos viram uma página comum, na ordem, com tudo legível. */
 import { inkMask, MAX_BALLS } from '../lib/gota.js';
-import { gotaCanvas, governor } from '../cena.js';
+import { gotaCanvas, governor, resting } from '../cena.js';
 import { burst } from '../coracao.js';
 import { prefersReducedMotion } from '../lib/motion.js';
 
@@ -53,7 +53,7 @@ export function mount() {
   canvas.hidden = !g;
 
   /* ---------- medidas ---------- */
-  let W = 1, H = 1, U = 1, narrow = false, dpr = 1, wordBox = [], home = { x: 0, y: 0, r: 2 };
+  let W = 1, H = 1, U = 1, narrow = false, dpr = 1, wordBox = [], seen = [0, 0], home = { x: 0, y: 0, r: 2 };
   const acts = els.map(el => ({ el, id: el.dataset.act, len: +el.dataset.len || 1, start: 0, bg: [1, 1, 1], fg: [0, 0, 0], css: ['', ''] }));
   let total = 0;
   for (const a of acts) { a.start = total; total += a.len; }
@@ -64,7 +64,7 @@ export function mount() {
   }
   function measure() {
     const r = stage.getBoundingClientRect();
-    W = r.width; H = live ? r.height : els[0].getBoundingClientRect().height;
+    seen = [r.width, r.height]; W = r.width; H = live ? r.height : els[0].getBoundingClientRect().height;
     narrow = W < 760; U = Math.min(W, H * 1.15);
     dpr = Math.min(devicePixelRatio || 1, 1.75);
     colors();
@@ -149,7 +149,7 @@ export function mount() {
     }
     refV += (150 * (p.R - ref) - 21 * refV) * dt; ref += refV * dt;
     for (let j = 0; j < n; j++) {
-      const G = goal(p, j, t), stiff = p.homing > .55 ? 420 : 170 - j * 11, damp = 2 * Math.sqrt(stiff) * (p.pips ? .72 : .78);
+      const G = goal(p, j, t), stiff = p.homing > .55 ? 420 : 260 - j * 16, damp = 2 * Math.sqrt(stiff) * (p.pips ? .72 : .78);
       G[0] += drag.dx; G[1] += drag.dy;
       for (let a = 0; a < 3; a++) {
         const q = j * 3 + a;
@@ -196,13 +196,15 @@ export function mount() {
   }
 
   /* ---------- laço ---------- */
-  let raf = 0, last = 0, visible = true, alive = true, born = 0;
+  let raf = 0, last = 0, drawn = 0, blank = false, visible = true, alive = true, born = 0;
   function frame(now) {
     raf = 0; if (!alive) return;
     const gap = last ? now - last : 16; last = now;
-    const dt = Math.min(gap / 1000, .05);
+    govern(gap, g.ready());                                  // antes do desenho: mudar a resolução limpa o canvas
     const target = readScroll();
-    scroll = Math.abs(target - scroll) > 1.5 ? target : scroll + (target - scroll) * (1 - Math.exp(-dt * 13));
+    if (resting(gap, now - drawn, idle(target))) { raf = visible ? requestAnimationFrame(frame) : (last = drawn = 0); return; }
+    const dt = Math.min(drawn ? (now - drawn) / 1000 : .016, .05); drawn = now;
+    scroll = Math.abs(target - scroll) > 1.5 ? target : scroll + (target - scroll) * (1 - Math.exp(-dt * 30));
     const st = at(scroll);
     if (g.ready()) {
       clock += dt; tap[2] += dt;
@@ -215,11 +217,11 @@ export function mount() {
       paintDom(st);
       const arrived = p.homing >= 1 && Math.hypot(P[0] - home.x, P[1] - home.y) < 2.5 && ref < home.r + 1.5;
       land(arrived);
-      if (arrived) g.clear(); else draw(st, clock);
-      govern(gap);
+      if (!arrived) { draw(st, clock); blank = false; } else if (!blank) { g.clear(); blank = true; }
     } else if (g.failed) { fallback(); return; }
-    if (visible) raf = requestAnimationFrame(frame); else last = 0;
+    if (visible) raf = requestAnimationFrame(frame); else last = drawn = 0;
   }
+  const idle = target => born && Math.abs(target - scroll) < 1e-4 && !drag.on && tap[2] > 1.5 && Math.hypot(V[0], V[1]) < 20 && Math.abs(refV) < 20;
 
   // se os quadros atrasam, a gota perde resolução antes de perder fluidez
   const govern = governor(canvas, () => g.resize(W, H, dpr * canvas.__quality));
@@ -263,8 +265,9 @@ export function mount() {
 
   let rt = 0;
   const redo = () => { clearTimeout(rt); rt = setTimeout(() => { if (!alive) return; measure(); topAct = barAct = -1; if (!live) portrait(); }, 120); };
-  ro = new ResizeObserver(redo); ro.observe(stage);
-  document.fonts?.ready.then(() => alive && redo());
+  // o primeiro aviso do observador só repete a medida que acabou de ser feita
+  ro = new ResizeObserver(() => { const r = stage.getBoundingClientRect(); if (Math.abs(r.width - seen[0]) > .5 || Math.abs(r.height - seen[1]) > .5) redo(); }); ro.observe(stage);
+  if (document.fonts && document.fonts.status !== 'loaded') document.fonts.ready.then(() => alive && redo());
   on(canvas, 'gota:voltou', redo);
   on($('#dedica'), 'click', e => burst(e.currentTarget.querySelector('.heart'), 12));
   on(root, 'themechange', () => { colors(); barAct = -1; if (!live) portrait(); });

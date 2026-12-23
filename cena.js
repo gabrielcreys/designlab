@@ -15,20 +15,31 @@ export function gotaCanvas() {
   return shared;
 }
 
-/** Baixa a resolução quando o quadro atrasa. Se não adiantar, o limite é da tela (30 Hz, economia de bateria): devolve a nitidez. */
+/** Ajusta a resolução da gota ao ritmo da tela. Chame ANTES de desenhar: mudar o tamanho limpa o canvas.
+    Compara a média de 30 quadros com o ritmo da tela (o menor visto, limitado a 120 Hz: acima disso a nitidez vale mais).
+    Desce rápido, sobe devagar, e para de subir depois de duas tentativas que não se sustentaram.
+    Se nem no mínimo sai de 30 quadros cravados, o limite é da tela (economia de bateria): fica num meio-termo nítido. */
 export function governor(canvas, apply) {
-  let slow = 0, frames = 0, drops = 0, off = false;
-  return gap => {
-    if (off || ++frames < 50 || gap > 120) return;
-    slow = gap > 21 ? slow + 1 : Math.max(0, slow - .5);
-    if (slow <= 16) return;
-    slow = 0; frames = 0;
-    if (++drops > 3 && Math.abs(gap - 33.3) < 2.5) { canvas.__quality = 1; off = true; }
-    else if (canvas.__quality > .45) canvas.__quality = Math.max(.45, canvas.__quality * .82);
-    else { off = true; return; }
-    apply();
+  const MIN = .45; let n = 0, sum = 0, best = 1e3, good = 0, frames = 0, rose = -1e9, fails = 0, off = false;
+  const set = q => { canvas.__quality = q; n = sum = good = 0; apply(); };
+  return (gap, ready = true) => {
+    if (gap > 4 && gap < 10.5) canvas.__rapidos = (canvas.__rapidos ?? 0) + 1;   // alguns quadros curtos bastam para saber que a tela passa de 60 Hz
+    if (!ready || off || ++frames < 30 || gap > 120) return;          // partida e abas que voltam do fundo não contam
+    sum += gap; if (++n < 30) return;
+    const avg = sum / 30, q = canvas.__quality; n = sum = 0;
+    best = Math.min(best, avg);
+    const goal = canvas.__rapidos > 5 ? 8.33 : Math.max(8.33, Math.min(best, 16.7));
+    if (avg > goal * 1.22) {
+      good = 0;
+      if (q <= MIN) { if (Math.abs(avg - 33.3) < 1.5) { off = true; set(.67); } return; }
+      if (frames - rose < 240) fails++;
+      set(Math.max(MIN, q * .82));
+    } else if (q < 1 && fails < 2 && avg < goal * 1.08 && ++good >= 8) { rose = frames; set(Math.min(1, q / .82)); }
   };
 }
+
+/** Em repouso a gota só ondula: 60 desenhos por segundo bastam numa tela de 120 a 240 Hz, e sobra GPU para a rolagem. */
+export const resting = (gap, sinceDraw, still) => still && gap < 9.5 && sinceDraw < 13;
 
 export const MAT = { vidro: [1, 0, 0, 0], mercurio: [0, 1, 0, 0], bolha: [0, 0, 1, 0], laca: [0, 0, 0, 1] };
 const mix = (a, b, t) => a + (b - a) * t;
@@ -50,7 +61,7 @@ export function cena(stage, o = {}) {
   const ac = new AbortController(), on = (t, e, f, op = {}) => t.addEventListener(e, f, { ...op, signal: ac.signal });
   const P = new Float64Array(N * 3), V = new Float64Array(N * 3), balls = new Float32Array(N * 3);
   const drag = { on: false, i: 0, dx: 0, dy: 0, ox: 0, oy: 0, vx: 0, vy: 0 }, ptr = { x: 0, y: 0 }, tap = [0, 0, 9, 0], side = { bg: [1, 1, 1], fg: [0, 0, 0], id };
-  let W = 1, H = 1, U = 1, narrow = false, dpr = 1, clock = 0, raf = 0, last = 0, alive = true, visible = false, cur = null, seeded = false, lastScroll = scrollY;
+  let W = 1, H = 1, U = 1, narrow = false, dpr = 1, clock = 0, raf = 0, last = 0, alive = true, visible = false, cur = null, seeded = false, drawn = 0, lastScroll = scrollY;
 
   function colors() { const s = getComputedStyle(stage); side.bg = rgb(s.backgroundColor); side.fg = rgb(s.color); }
   function repaint() {
@@ -132,15 +143,17 @@ export function cena(stage, o = {}) {
     const n = Math.ceil(dt / .006); for (let i = 0; i < n; i++) (o.gravity ? fall : springs)(p, dt / n);
   }
   const gov = governor(canvas, () => g.resize(W, H, dpr * canvas.__quality));
+  const idle = () => { if (drag.on || tap[2] < 1.5) return false; for (let q = 0; q < N * 3; q++) if (Math.abs(V[q]) > 40) return false; return true; };
   function frame(now) {
     raf = 0; if (!alive) return;
     const gap = last ? now - last : 16; last = now;
-    if (g.ready()) {
-      const dt = Math.min(gap / 1000, .04); clock += dt; tap[2] += dt;
+    gov(gap, g.ready());
+    if (g.ready() && !resting(gap, now - drawn, idle())) {
+      const dt = Math.min(drawn ? (now - drawn) / 1000 : .016, .04); drawn = now; clock += dt; tap[2] += dt;
       const p = pose(); if (!seeded) seed(p);
-      advance(p, dt); draw(p); gov(gap);
+      advance(p, dt); draw(p);
     } else if (g.failed) { canvas.hidden = true; return; }
-    if (visible) raf = requestAnimationFrame(frame); else last = 0;
+    if (visible) raf = requestAnimationFrame(frame); else last = drawn = 0;
   }
   // modo calmo: assenta a física de uma vez e desenha um quadro
   function still() {
@@ -174,8 +187,7 @@ export function cena(stage, o = {}) {
     if (drag.on) { ptr.x = x; ptr.y = y; if (calm) { drag.dx = x - drag.ox; drag.dy = y - drag.oy; still(); } }
     else if (e.pointerType === 'mouse') stage.classList.toggle('can-drag', hit(x, y) >= 0);
   });
-  // no toque, pegar uma gota solta segura a página; fora dela, a rolagem segue normal
-  if (o.gravity) on(stage, 'touchstart', e => { if (hit(...local(e.touches[0])) >= 0) e.preventDefault(); }, { passive: false });
+  // no toque, para os lados puxa a gota; para cima e para baixo a página rola (touch-action: pan-y no CSS)
   const up = () => { if (!drag.on) return; drag.on = false; stage.classList.remove('is-dragging'); if (calm) { drag.dx = drag.dy = 0; still(); } };
   on(window, 'pointerup', up); on(window, 'pointercancel', up);
   if (o.handle) on(o.handle, 'keydown', e => {
@@ -195,7 +207,7 @@ export function cena(stage, o = {}) {
   io.observe(stage);
   let rt = 0; const ro = new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(() => { if (alive && (Math.abs(stage.clientWidth - W) > 1 || Math.abs(stage.clientHeight - H) > 1)) { measure(); repaint(); } }, 100); });
   ro.observe(stage);
-  document.fonts?.ready.then(repaint);
+  if (document.fonts && document.fonts.status !== 'loaded') document.fonts.ready.then(repaint);   // com as fontes prontas, a máscara já saiu certa
 
   return {
     ok: true, repaint, colors() { colors(); if (calm) still(); }, redraw() { if (calm) still(); },
@@ -211,6 +223,6 @@ export function cena(stage, o = {}) {
       x.fillText('design·lab', 22 * scale, out.height - 22 * scale);
       return new Promise(r => out.toBlob(r, 'image/png'));
     },
-    destroy() { alive = false; cancelAnimationFrame(raf); clearTimeout(rt); io.disconnect(); ro.disconnect(); ac.abort(); g.clear(); stage.classList.remove('is-dragging', 'can-drag'); },
+    destroy() { alive = false; cancelAnimationFrame(raf); clearTimeout(rt); io.disconnect(); ro.disconnect(); ac.abort(); g.clear(); g.drop(id); stage.classList.remove('is-dragging', 'can-drag'); },
   };
 }

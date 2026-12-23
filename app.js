@@ -3,6 +3,7 @@
 import { installSpringTokens, transition, prefersReducedMotion, initMotionPreference, setMotionPreference, systemPrefersReduced, animate, originFrom } from './lib/motion.js';
 import { initTheme, toggleTheme } from './lib/theme.js';
 import { glass, supportsLiquidGlass } from './lib/glass.js';
+import { initRoda } from './roda.js';
 import * as inicio from './pages/inicio.js';
 import * as vidro from './pages/vidro.js';
 import * as transicoes from './pages/transicoes.js';
@@ -14,6 +15,7 @@ import * as workspace from './pages/workspace.js';
 
 initTheme();
 initMotionPreference();
+initRoda();
 installSpringTokens();
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -181,6 +183,7 @@ function show(name, s = '', { initial = false } = {}) {
   let entering = [];
   const skip = () => { vt.skipTransition(); entering.forEach(a => a.finish()); };
   addEventListener('wheel', skip, { once: true, passive: true });
+  addEventListener('touchmove', skip, { once: true, passive: true });
   addEventListener('keydown', skip, { once: true });
 
   vt.ready.then(() => {
@@ -199,7 +202,7 @@ function show(name, s = '', { initial = false } = {}) {
   }).catch(() => {});
 
   vt.finished.finally(() => {
-    removeEventListener('wheel', skip); removeEventListener('keydown', skip);
+    removeEventListener('wheel', skip); removeEventListener('touchmove', skip); removeEventListener('keydown', skip);
     if (title) title.style.viewTransitionName = '';
     label.style.viewTransitionName = '';
     ring.classList.remove('on');
