@@ -5,6 +5,7 @@
 import { inkMask, MAX_BALLS } from '../lib/gota.js';
 import { gotaCanvas, governor, resting } from '../cena.js';
 import { burst } from '../coracao.js';
+import { escala, paraLayout, semZoom } from '../zoom.js';
 import { prefersReducedMotion } from '../lib/motion.js';
 
 const root = document.documentElement;
@@ -53,7 +54,7 @@ export function mount() {
   canvas.hidden = !g;
 
   /* ---------- medidas ---------- */
-  let W = 1, H = 1, U = 1, narrow = false, dpr = 1, wordBox = [], seen = [0, 0], home = { x: 0, y: 0, r: 2 };
+  let W = 1, H = 1, U = 1, narrow = false, dpr = 1, drawn = 0, wordBox = [], seen = [0, 0], home = { x: 0, y: 0, r: 2 };
   const acts = els.map(el => ({ el, id: el.dataset.act, len: +el.dataset.len || 1, start: 0, bg: [1, 1, 1], fg: [0, 0, 0], css: ['', ''] }));
   let total = 0;
   for (const a of acts) { a.start = total; total += a.len; }
@@ -62,11 +63,14 @@ export function mount() {
   function colors() {
     for (const a of acts) { const s = getComputedStyle(a.el); a.bg = rgb(s.backgroundColor); a.fg = rgb(s.color); a.css = [s.backgroundColor, s.color]; }
   }
-  function measure() {
+  // o ponto do logo fica fora da lupa: com zoom, a gota precisa ir até onde ele aparece
+  const casa = () => { const [x, y] = paraLayout(home.x, home.y); return { x, y, r: home.r / escala() }; };
+  const measure = () => semZoom(medir);
+  function medir() {
     const r = stage.getBoundingClientRect();
     seen = [r.width, r.height]; W = r.width; H = live ? r.height : els[0].getBoundingClientRect().height;
     narrow = W < 760; U = Math.min(W, H * 1.15);
-    dpr = Math.min(devicePixelRatio || 1, 1.75);
+    dpr = Math.min((devicePixelRatio || 1) * escala(), 1.75); drawn = 0;
     colors();
     wordBox = words.map(w => { const b = w.getBoundingClientRect(); return { x: b.left - r.left + b.width / 2, y: b.top - r.top + b.height / 2, h: b.height }; });
     const d = dot.getBoundingClientRect();
@@ -100,7 +104,7 @@ export function mount() {
     fim: u => {
       const back = smooth(clamp((u - .42) / .3));
       const p = pose(W * (narrow ? .7 : .74), H * (narrow ? .3 : .42), U * .2);
-      return back > 0 ? { ...p, x: mix(p.x, home.x, back), y: mix(p.y, home.y, back), R: mix(p.R, home.r, Math.min(1, back * 1.08)), reach: 0, shadow: 1 - back, homing: back } : p;
+      const c = casa(); return back > 0 ? { ...p, x: mix(p.x, c.x, back), y: mix(p.y, c.y, back), R: mix(p.R, c.r, Math.min(1, back * 1.08)), reach: 0, shadow: 1 - back, homing: back } : p;
     },
   };
 
@@ -109,7 +113,7 @@ export function mount() {
   let ref = 2, refV = 0, clock = 0, scroll = 0, landed = false, shownRule = -1, litCount = -1, barAct = -1, topAct = -1;
   const pointer = { x: -1e4, y: -1e4, inside: false }, drag = { on: false, dx: 0, dy: 0, x: 0, y: 0, vx: 0, vy: 0 };
   const tap = [0, 0, 9, 0];
-  const readScroll = () => clamp(-story.getBoundingClientRect().top / H, 0, total - 1e-4);
+  const readScroll = () => clamp(-paraLayout(0, story.getBoundingClientRect().top)[1] / H, 0, total - 1e-4);
 
   function at(s) {
     let i = acts.length - 1; while (i > 0 && s < acts[i].start) i--;
@@ -176,7 +180,7 @@ export function mount() {
     const rule = acts[i].id === 'regras' ? clamp(Math.floor(u * 6), 0, 5) : i < 5 ? 0 : 5;
     if (rule !== shownRule) { rules.forEach((li, j) => { li.toggleAttribute('data-on', j === rule); li.toggleAttribute('data-past', j < rule); }); shownRule = rule; }
 
-    const bar = wipe[2] > Math.hypot(cx - W / 2, cy - 34) ? i + 1 : i;
+    const [bx, by] = paraLayout(W / 2, 34), bar = wipe[2] > Math.hypot(cx - bx, cy - by) ? i + 1 : i;
     if (bar !== barAct) { barAct = bar; root.style.setProperty('--bar-bg', acts[bar].css[0]); root.style.setProperty('--bar-fg', acts[bar].css[1]); }
   }
 
@@ -196,7 +200,7 @@ export function mount() {
   }
 
   /* ---------- laço ---------- */
-  let raf = 0, last = 0, drawn = 0, blank = false, visible = true, alive = true, born = 0;
+  let raf = 0, last = 0, blank = false, visible = true, alive = true, born = 0;
   function frame(now) {
     raf = 0; if (!alive) return;
     const gap = last ? now - last : 16; last = now;
@@ -210,12 +214,12 @@ export function mount() {
       clock += dt; tap[2] += dt;
       if (!born) born = now;
       const ready = now - born > 380 || scroll > .05;       // respira antes de saltar do logo
-      const p = ready ? st.p : { ...st.p, x: home.x, y: home.y, R: home.r, homing: 1, shadow: 0 };
+      const p = ready ? st.p : { ...st.p, x: casa().x, y: casa().y, R: casa().r, homing: 1, shadow: 0 };
       if (!ready) st.p = p;
       const steps = Math.ceil(dt / .008);
       for (let k = 0; k < steps; k++) physics(p, dt / steps, clock);
       paintDom(st);
-      const arrived = p.homing >= 1 && Math.hypot(P[0] - home.x, P[1] - home.y) < 2.5 && ref < home.r + 1.5;
+      const c = casa(), arrived = p.homing >= 1 && Math.hypot(P[0] - c.x, P[1] - c.y) < 2.5 && ref < c.r + 1.5;
       land(arrived);
       if (!arrived) { draw(st, clock); blank = false; } else if (!blank) { g.clear(); blank = true; }
     } else if (g.failed) { fallback(); return; }
@@ -269,11 +273,12 @@ export function mount() {
   ro = new ResizeObserver(() => { const r = stage.getBoundingClientRect(); if (Math.abs(r.width - seen[0]) > .5 || Math.abs(r.height - seen[1]) > .5) redo(); }); ro.observe(stage);
   if (document.fonts && document.fonts.status !== 'loaded') document.fonts.ready.then(() => alive && redo());
   on(canvas, 'gota:voltou', redo);
+  on(root, 'zoomfim', () => { if (Math.abs(Math.min((devicePixelRatio || 1) * escala(), 1.75) - dpr) > .01) redo(); });
   on($('#dedica'), 'click', e => burst(e.currentTarget.querySelector('.heart'), 12));
   on(root, 'themechange', () => { colors(); barAct = -1; if (!live) portrait(); });
 
   if (live) {
-    const local = e => { const r = stage.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+    const local = e => { const r = stage.getBoundingClientRect(); return [(e.clientX - r.left) / escala(), (e.clientY - r.top) / escala()]; };
     const over = (x, y) => Math.hypot(x - P[0], y - P[1]) < ref * 1.12;
     const control = e => e.target.closest?.('a, button, input, .topbar');
     on(window, 'pointermove', e => {

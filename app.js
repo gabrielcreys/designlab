@@ -4,6 +4,7 @@ import { installSpringTokens, transition, prefersReducedMotion, initMotionPrefer
 import { initTheme, toggleTheme } from './lib/theme.js';
 import { glass, supportsLiquidGlass } from './lib/glass.js';
 import { initRoda } from './roda.js';
+import { initZoom, zeraZoom } from './zoom.js';
 import * as inicio from './pages/inicio.js';
 import * as vidro from './pages/vidro.js';
 import * as transicoes from './pages/transicoes.js';
@@ -15,6 +16,7 @@ import * as workspace from './pages/workspace.js';
 
 initTheme();
 initMotionPreference();
+initZoom();                                          // antes da roda: com zoom, é ele quem rola
 initRoda();
 installSpringTokens();
 
@@ -35,7 +37,7 @@ function setMotion(mode) {
   syncMotionBtn();
   hideNote();
   // remonta a aba atual para efeitos com laço (metal, orb) acordarem ou dormirem
-  if (current) { page?.destroy?.(); page = PAGES[current].mount(ctx, sub) ?? null; tint(); }
+  if (current) { zeraZoom(); page?.destroy?.(); page = PAGES[current].mount(ctx, sub) ?? null; tint(); }
 }
 motionBtn.addEventListener('click', () => setMotion(prefersReducedMotion() ? 'full' : 'reduced'));
 syncMotionBtn();
@@ -126,6 +128,7 @@ const ctx = {
 const parse = h => { const [name, ...rest] = h.replace(/^#/, '').split('/'); return { name, sub: decodeURIComponent(rest.join('/')) }; };
 
 function swapTo(name, s) {
+  zeraZoom();
   page?.destroy?.(); page = null;
   for (const sec of $$('.page')) sec.hidden = sec.dataset.page !== name;
   $$('a[data-tab]', tabs).forEach(a => a.dataset.tab === name ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));

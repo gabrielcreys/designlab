@@ -6,8 +6,8 @@ import { prefersReducedMotion, systemPrefersReduced } from './lib/motion.js';
 const RITMO = 15;                                     // por segundo: 90% do caminho em ~150 ms, como no navegador
 const ativo = () => /Windows/.test(navigator.userAgent) && systemPrefersReduced() && !prefersReducedMotion();
 // só a roda com cliques; touchpad já manda passos finos
-const clique = e => e.deltaMode === 1 || (e.wheelDeltaY && Math.abs(e.wheelDeltaY) >= 120 && e.wheelDeltaY % 120 === 0);
-const rolaDentro = (el, dy) => {
+export const clique = e => e.deltaMode === 1 || (e.wheelDeltaY && Math.abs(e.wheelDeltaY) >= 120 && e.wheelDeltaY % 120 === 0);
+export const rolaDentro = (el, dy) => {
   for (; el && el !== document.body && el !== document.documentElement; el = el.parentElement) {
     if (el.scrollHeight <= el.clientHeight + 1 || !/auto|scroll/.test(getComputedStyle(el).overflowY)) continue;
     if (dy < 0 ? el.scrollTop > 0 : el.scrollTop + el.clientHeight < el.scrollHeight - 1) return true;
@@ -27,7 +27,7 @@ export function initRoda() {
     scrollTo({ top: pos, behavior: 'instant' });
   }
   addEventListener('wheel', e => {
-    if (e.defaultPrevented || e.ctrlKey || e.shiftKey || !e.deltaY || !ativo() || !clique(e) || rolaDentro(e.target, e.deltaY)) return;
+    if (e.defaultPrevented || e.ctrlKey || e.shiftKey || !e.deltaY || (visualViewport?.scale ?? 1) > 1.01 || !ativo() || !clique(e) || rolaDentro(e.target, e.deltaY)) return;
     e.preventDefault();
     if (!raf || Math.abs(scrollY - pos) > 2) { pos = alvo = scrollY; antes = performance.now(); }
     alvo = Math.max(0, Math.min(fim(), alvo + e.deltaY * (e.deltaMode === 1 ? 33 : 1)));

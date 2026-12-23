@@ -2,6 +2,7 @@
 import { markdown } from '../lib/markdown.js';
 import { transition } from '../lib/motion.js';
 import { cena } from '../cena.js';
+import { escala, levaAte, zeraZoom } from '../zoom.js';
 
 export const STUDIES = [
   ['01-liquid-glass', '01', 'Vidro líquido', 'Como a borda dobra a luz, e o que fazer onde o navegador não deixa.'],
@@ -54,7 +55,7 @@ export function mount(ctx, sub) {
     const id = a.getAttribute('href').slice(1);
     if (id.startsWith('estudos') || ['inicio', 'vidro', 'transicoes', 'movimento', 'paleta', 'pratica'].includes(id)) return;
     const el = document.getElementById(id);
-    if (el) { e.preventDefault(); el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    if (el) { e.preventDefault(); if (escala() > 1) levaAte(el); else el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
   };
   view.addEventListener('click', onClick);
 
@@ -73,7 +74,7 @@ export function mount(ctx, sub) {
     try { html = s ? await reader(s) : index(); }
     catch { html = `<p class="demo-note">Não consegui abrir este estudo. Rode o site com <code>python tools/serve.py</code>.</p>${index()}`; }
     if (!alive) return;
-    const swap = () => { view.innerHTML = html; head(!!s && !!STUDIES.find(x => x[0] === s)); ctx.tint(); scrollTo({ top: 0, behavior: 'instant' }); spy(); };
+    const swap = () => { zeraZoom(); view.innerHTML = html; head(!!s && !!STUDIES.find(x => x[0] === s)); ctx.tint(); scrollTo({ top: 0, behavior: 'instant' }); spy(); };
     animated ? transition(swap, { type: 'swap' }) : swap();
   }
   route(sub, false);

@@ -3,6 +3,7 @@
    cena(palco, opções) cuida de medir, pintar a máscara do texto, simular e desenhar. */
 import { gota, inkMask, MAX_BALLS as N } from './lib/gota.js';
 import { prefersReducedMotion } from './lib/motion.js';
+import { escala, semZoom } from './zoom.js';
 
 let shared = null;
 export function gotaCanvas() {
@@ -66,13 +67,12 @@ export function cena(stage, o = {}) {
   function colors() { const s = getComputedStyle(stage); side.bg = rgb(s.backgroundColor); side.fg = rgb(s.color); }
   function repaint() {
     if (!alive) return;
-    const r = stage.getBoundingClientRect();
-    g.page(id, inkMask(stage.querySelectorAll('[data-ink]'), r, W, H, Math.min(dpr, 1.5)));
+    g.page(id, semZoom(() => inkMask(stage.querySelectorAll('[data-ink]'), stage.getBoundingClientRect(), W, H, Math.min(dpr, 1.5))));
     if (calm) still();
   }
   function measure() {
-    const r = stage.getBoundingClientRect();
-    W = r.width; H = r.height; narrow = W < 760; U = Math.min(W, H * 1.15); dpr = Math.min(devicePixelRatio || 1, 1.75);
+    const r = semZoom(() => stage.getBoundingClientRect());
+    W = r.width; H = r.height; narrow = W < 760; U = Math.min(W, H * 1.15); dpr = Math.min((devicePixelRatio || 1) * escala(), 1.75); drawn = 0;
     colors(); g.resize(W, H, dpr * canvas.__quality);
   }
   const pose = () => ({ lift: 1.62, k: .2, mat: MAT.vidro, wobble: .012, shadow: 1, orbit: .33, drops: null, ...o.pose({ t: clock, W, H, U, narrow }) });
@@ -164,7 +164,7 @@ export function cena(stage, o = {}) {
     draw(p);
   }
 
-  const local = e => { const r = stage.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  const local = e => { const r = stage.getBoundingClientRect(); return [(e.clientX - r.left) / escala(), (e.clientY - r.top) / escala()]; };
   const hit = (x, y) => { for (let j = 0; j < N; j++) if (Math.hypot(x - P[j * 3], y - P[j * 3 + 1]) < P[j * 3 + 2] * 1.2) return j; return -1; };
   on(stage, 'pointerdown', e => {
     if (e.target.closest('a, button, input, label') && e.target !== o.handle) return;
@@ -201,6 +201,7 @@ export function cena(stage, o = {}) {
   on(document.documentElement, 'themechange', () => { colors(); if (calm) still(); });
 
   on(canvas, 'gota:voltou', () => { measure(); repaint(); });
+  on(document.documentElement, 'zoomfim', () => { if (Math.abs(Math.min((devicePixelRatio || 1) * escala(), 1.75) - dpr) > .01) { measure(); repaint(); } });
 
   canvas.hidden = false; g.clear(); measure(); repaint();
   const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible && !calm && !raf) raf = requestAnimationFrame(frame); }, { rootMargin: '60px' });
@@ -213,9 +214,10 @@ export function cena(stage, o = {}) {
     ok: true, repaint, colors() { colors(); if (calm) still(); }, redraw() { if (calm) still(); },
     /** Foto do palco (texto + gota) em alta, para salvar ou mandar. */
     async snapshot(scale = 2) {
+      const tinta = (...cor) => semZoom(() => inkMask(stage.querySelectorAll('[data-ink]'), stage.getBoundingClientRect(), W, H, scale, ...cor));
       const p = pose(); p.mat = cur ?? p.mat;
-      const css = getComputedStyle(stage), out = inkMask(stage.querySelectorAll('[data-ink]'), stage.getBoundingClientRect(), W, H, scale, css.backgroundColor, css.color);
-      g.page(id, inkMask(stage.querySelectorAll('[data-ink]'), stage.getBoundingClientRect(), W, H, scale));
+      const css = getComputedStyle(stage), out = tinta(css.backgroundColor, css.color);
+      g.page(id, tinta());
       g.resize(W, H, scale); draw(p);
       out.getContext('2d').resetTransform(); out.getContext('2d').drawImage(canvas, 0, 0, out.width, out.height);
       g.resize(W, H, dpr * canvas.__quality); repaint(); if (!calm) draw(p);
